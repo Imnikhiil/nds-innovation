@@ -1,0 +1,117 @@
+import { Suspense } from "react";
+import AdminNav from "@/components/AdminNav";
+import Container from "@/components/Container";
+import { requireOwner } from "@/lib/admin-auth";
+import { getAdminClient } from "@/lib/supabase/admin";
+import { addTestimonial, deleteTestimonial, setTestimonialApproved } from "../actions";
+
+type T = { id: string; name: string; role: string; quote: string; approved: boolean };
+
+const field =
+  "mt-1.5 w-full rounded-lg border border-line-strong bg-base px-3 py-2 text-sm text-fg focus:border-white/40 focus:outline-none";
+
+async function List() {
+  await requireOwner();
+  const db = getAdminClient();
+  if (!db) return <p className="text-fg-dim">SUPABASE_SERVICE_ROLE_KEY set nahi hai.</p>;
+
+  const { data, error } = await db
+    .from("testimonials")
+    .select("id, name, role, quote, approved")
+    .order("created_at", { ascending: false });
+  if (error) return <p className="text-red-400">Load nahi hua: {error.message}</p>;
+
+  const items = (data ?? []) as T[];
+  if (items.length === 0) return <p className="text-fg-dim">Abhi koi testimonial nahi.</p>;
+
+  return (
+    <ul className="space-y-4">
+      {items.map((t) => (
+        <li key={t.id} className="rounded-[var(--radius-card)] border border-line bg-card p-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <h3 className="font-display font-bold">{t.name}</h3>
+            <span className="text-xs text-fg-faint">{t.role}</span>
+            <span
+              className={`ml-auto rounded-full px-2.5 py-1 text-xs font-semibold ${
+                t.approved ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"
+              }`}
+            >
+              {t.approved ? "Visible on site" : "Hidden"}
+            </span>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-fg-dim">“{t.quote}”</p>
+          <div className="mt-4 flex gap-3">
+            <form action={setTestimonialApproved}>
+              <input type="hidden" name="id" value={t.id} />
+              <input type="hidden" name="approved" value={String(!t.approved)} />
+              <button
+                type="submit"
+                className="rounded-lg border border-line-strong px-4 py-1.5 text-sm font-medium transition-colors hover:bg-white/5"
+              >
+                {t.approved ? "Hide" : "Approve"}
+              </button>
+            </form>
+            <form action={deleteTestimonial}>
+              <input type="hidden" name="id" value={t.id} />
+              <button
+                type="submit"
+                className="rounded-lg border border-red-400/30 px-4 py-1.5 text-sm text-red-300 transition-colors hover:bg-red-400/10"
+              >
+                Delete
+              </button>
+            </form>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function AdminTestimonialsPage() {
+  return (
+    <section className="section-y">
+      <Container className="max-w-3xl">
+        <h1 className="mb-6 font-display text-3xl font-extrabold">Admin</h1>
+        <AdminNav current="testimonials" />
+
+        <form
+          action={addTestimonial}
+          className="mb-10 space-y-4 rounded-[var(--radius-card)] border border-line bg-card p-5"
+        >
+          <h2 className="font-display text-lg font-bold">Add testimonial</h2>
+          <p className="text-xs text-fg-faint">
+            Sirf wahi daalo jiski client ne written permission di ho (WhatsApp/email screenshot).
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="text-sm font-medium">
+              Name *
+              <input name="name" required maxLength={100} className={field} />
+            </label>
+            <label className="text-sm font-medium">
+              Role / Company
+              <input name="role" maxLength={150} className={field} />
+            </label>
+          </div>
+          <label className="block text-sm font-medium">
+            Testimonial *
+            <textarea name="quote" required minLength={10} maxLength={1200} rows={4} className={field} />
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="approved" className="h-4 w-4 accent-white" />
+            Abhi site pe dikhao (approve)
+          </label>
+          <button
+            type="submit"
+            className="rounded-lg bg-fg px-5 py-2.5 text-sm font-semibold text-base transition-colors hover:bg-white"
+          >
+            Add
+          </button>
+        </form>
+
+        <Suspense fallback={<p className="text-fg-dim">Loading…</p>}>
+          <List />
+        </Suspense>
+      </Container>
+    </section>
+  );
+}

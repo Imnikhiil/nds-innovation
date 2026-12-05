@@ -3,8 +3,15 @@ import Link from "next/link";
 import { NAV, SITE, waLink } from "@/lib/site";
 import Container from "./Container";
 
-export default function Footer() {
-  const year = new Date().getFullYear();
+// Cache Components mode mein new Date() seedha render ke dauran nahi chal sakta.
+// "use cache" se saal build time pe fix ho jata hai (naye deploy pe update).
+async function getYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+export default async function Footer() {
+  const year = await getYear();
 
   return (
     <footer className="border-t border-line bg-surface">

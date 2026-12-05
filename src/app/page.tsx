@@ -4,6 +4,7 @@ import Card from "@/components/Card";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import {
   COMMITMENTS,
   PRICING_HINT,
@@ -12,7 +13,6 @@ import {
   SERVICES,
   STATS,
   TECH,
-  TESTIMONIALS,
   WHY,
 } from "@/lib/content";
 import { SITE, waLink } from "@/lib/site";
@@ -22,7 +22,6 @@ const chip =
 
 export default function Home() {
   const liveProjects = PROJECTS.filter((p) => p.kind === "Live");
-  const reviews = TESTIMONIALS.filter((t) => t.verified);
 
   return (
     <>
@@ -252,47 +251,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Testimonials ---------- */}
-      {reviews.length > 0 ? (
-        <section className="section-y border-t border-line bg-surface">
-          <Container>
-            <SectionHeader
-              label="Client Reviews"
-              title={
-                <>
-                  What People <span className="gradient-text">Say</span>
-                </>
-              }
-              subtitle="Feedback from the clients I've built for."
-            />
-            <div className="grid gap-4 lg:grid-cols-3">
-              {reviews.map((t, i) => (
-                <Reveal key={t.name} delay={i * 0.08} className="h-full">
-                  <Card className="flex flex-col">
-                    <div className="text-amber-400" role="img" aria-label="5 out of 5 stars">
-                      ★★★★★
-                    </div>
-                    <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-fg-dim">
-                      “{t.quote}”
-                    </blockquote>
-                    <div className="mt-6 flex items-center gap-3">
-                      <div
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 font-display font-bold"
-                        aria-hidden="true"
-                      >
-                        {t.name[0]}
-                      </div>
-                      <div>
-                        <div className="text-sm font-semibold">{t.name}</div>
-                        <div className="text-xs text-fg-faint">{t.role}</div>
-                      </div>
-                    </div>
-                  </Card>
-                </Reveal>
-              ))}
-            </div>
-          </Container>
-        </section>
-      ) : null}
+      <TestimonialsSection />
 
       {/* ---------- Commitment ---------- */}
       <section className="section-y border-t border-line">

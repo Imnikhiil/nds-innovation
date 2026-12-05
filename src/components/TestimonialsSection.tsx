@@ -1,0 +1,61 @@
+import Card from "@/components/Card";
+import Container from "@/components/Container";
+import Reveal from "@/components/Reveal";
+import SectionHeader from "@/components/SectionHeader";
+import { TESTIMONIALS } from "@/lib/content";
+import { getApprovedTestimonials } from "@/lib/testimonials";
+
+// content.ts ke verified + admin se approve hue (DB) testimonials. Kuch bhi na ho to section hi nahi dikhta.
+export default async function TestimonialsSection() {
+  const fromDb = await getApprovedTestimonials();
+  const staticOnes = TESTIMONIALS.filter((t) => t.verified).map(({ quote, name, role }) => ({
+    quote,
+    name,
+    role,
+  }));
+  const reviews = [...staticOnes, ...fromDb].slice(0, 6);
+
+  if (reviews.length === 0) return null;
+
+  return (
+    <section className="section-y border-t border-line bg-surface">
+      <Container>
+        <SectionHeader
+          label="Client Reviews"
+          title={
+            <>
+              What People <span className="gradient-text">Say</span>
+            </>
+          }
+          subtitle="Feedback from the clients I've built for."
+        />
+        <div className="grid gap-4 lg:grid-cols-3">
+          {reviews.map((t, i) => (
+            <Reveal key={`${t.name}-${i}`} delay={i * 0.08} className="h-full">
+              <Card className="flex flex-col">
+                <div className="text-amber-400" role="img" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+                <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-fg-dim">
+                  “{t.quote}”
+                </blockquote>
+                <div className="mt-6 flex items-center gap-3">
+                  <div
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 font-display font-bold"
+                    aria-hidden="true"
+                  >
+                    {t.name[0]}
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold">{t.name}</div>
+                    <div className="text-xs text-fg-faint">{t.role}</div>
+                  </div>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
