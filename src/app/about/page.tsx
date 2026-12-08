@@ -123,11 +123,11 @@ export default function AboutPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.07} className="h-full">
-                <Card>
+                <Card tilt>
                   <div className="text-2xl" aria-hidden="true">
                     {v.icon}
                   </div>
-                  <h3 className="mt-3 font-display text-base font-bold">{v.title}</h3>
+                  <h3 className="mt-3 font-display text-[1rem] font-bold">{v.title}</h3>
                   <p className="mt-2 text-sm text-fg-dim">{v.text}</p>
                 </Card>
               </Reveal>

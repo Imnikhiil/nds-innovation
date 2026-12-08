@@ -60,7 +60,7 @@ export default function Header() {
             priority
             className="h-10 w-10 rounded-lg"
           />
-          <span className="font-display text-base font-bold tracking-tight">{SITE.name}</span>
+          <span className="font-display text-[1rem] font-bold tracking-tight">{SITE.name}</span>
         </Link>
 
         {/* Desktop nav */}
@@ -75,7 +75,7 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Button href={waLink()} className="ml-3 !py-2">
+          <Button href={waLink()} className="magnetic-btn ml-3 !py-2">
             Hire Me →
           </Button>
         </nav>
@@ -120,7 +120,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={`${linkCls(item.href)} py-3 text-base`}
+              className={`${linkCls(item.href)} py-3 text-[1rem]`}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
               {item.label}

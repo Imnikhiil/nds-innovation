@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Portfolio — My Work",
-  description: `Live projects by ${SITE.name}: DSEU Rajokri campus portal, RC Innovation Club website, Apex Insights and more — plus clearly labelled concept designs.`,
+  description: `Live projects by ${SITE.name}: DSEU Rajokri campus portal, RC Innovation Club website, Apex Insights, OP Kids Pre School and more — plus clearly labelled concept designs.`,
   alternates: { canonical: "/portfolio" },
 };
 
@@ -22,6 +22,10 @@ const META: Record<string, { filters: string[]; image?: string }> = {
   "apex-insights": {
     filters: ["Website", "Client Work"],
     image: "/images/projects/apex-insights.webp",
+  },
+  "op-kids-institute": {
+    filters: ["Website", "Client Work"],
+    image: "/images/projects/op-kids.webp",
   },
   "nds-innovation": { filters: ["Website"] },
   "restaurant-app": { filters: ["Concept"] },

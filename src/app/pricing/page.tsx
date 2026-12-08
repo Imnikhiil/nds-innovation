@@ -180,7 +180,7 @@ export default function PricingPage() {
                     <span className="font-display text-3xl font-extrabold text-fg-faint">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-3 font-display text-base font-bold">{s.title}</h3>
+                    <h3 className="mt-3 font-display text-[1rem] font-bold">{s.title}</h3>
                     <p className="mt-2 text-sm text-fg-dim">{s.text}</p>
                   </Card>
                 </Reveal>

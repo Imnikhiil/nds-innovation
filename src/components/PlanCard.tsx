@@ -7,7 +7,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
   const isPrice = plan.price.startsWith("₹");
 
   return (
-    <Card className={`flex flex-col ${plan.popular ? "border-line-strong ring-1 ring-white/20" : ""}`}>
+    <Card tilt={!plan.popular} className={`flex flex-col ${plan.popular ? "border-line-strong ring-1 ring-white/20" : ""}`}>
       <span
         className={`w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold ${
           plan.popular ? "bg-fg text-base" : "bg-white/5 text-fg-dim"

@@ -26,7 +26,7 @@ export default async function Footer() {
                 height={36}
                 className="h-9 w-9 rounded-lg"
               />
-              <span className="font-display text-base font-bold">{SITE.name}</span>
+              <span className="font-display text-[1rem] font-bold">{SITE.name}</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm text-fg-dim">
               Freelance websites &amp; apps by {SITE.founder}. You talk to me directly — no agency

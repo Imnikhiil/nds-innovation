@@ -9,11 +9,13 @@ type Props = {
   onClick?: () => void;
 };
 
+// relative + overflow-hidden: ripple aur shine button ke andar hi rehte hain.
+// btn-fx => click par ripple (CardEffects.tsx handle karta hai).
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-smooth active:scale-[0.98]";
+  "btn-fx relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-smooth active:scale-[0.98]";
 
 const variants = {
-  primary: "bg-fg text-base hover:bg-white hover:-translate-y-0.5",
+  primary: "btn-fx-primary bg-fg text-base hover:bg-white hover:-translate-y-0.5",
   outline:
     "border border-line-strong text-fg hover:bg-white/5 hover:border-white/30 hover:-translate-y-0.5",
 } as const;
@@ -27,18 +29,21 @@ export default function Button({
 }: Props) {
   const cls = `${base} ${variants[variant]} ${className}`;
   const isExternal = /^https?:\/\//.test(href);
+  const shine = variant === "primary" ? <span className="btn-shine" aria-hidden="true" /> : null;
 
   if (isExternal) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onClick}>
-        {children}
+        <span className="relative z-[1] inline-flex items-center gap-2">{children}</span>
+        {shine}
       </a>
     );
   }
 
   return (
     <Link href={href} className={cls} onClick={onClick}>
-      {children}
+      <span className="relative z-[1] inline-flex items-center gap-2">{children}</span>
+      {shine}
     </Link>
   );
 }

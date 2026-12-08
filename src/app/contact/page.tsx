@@ -58,7 +58,7 @@ export default function ContactPage() {
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
             <Reveal className="space-y-6">
-              <Card>
+              <Card className="h-auto!">
                 <h2 className="font-display text-xl font-bold">Let&apos;s Talk</h2>
                 <p className="mt-2 text-sm text-fg-dim">
                   Tell me about your project and I&apos;ll get back to you with the best approach.
@@ -90,7 +90,7 @@ export default function ContactPage() {
                 </ul>
               </Card>
 
-              <Card>
+              <Card className="h-auto!">
                 <h2 className="font-display text-lg font-bold">Quick package guide</h2>
                 <div className="mt-5 grid gap-6 sm:grid-cols-2">
                   <PackageList title="Regular" items={REGULAR_PACKAGES} />

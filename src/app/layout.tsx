@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Syne } from "next/font/google";
+import CardEffects from "@/components/CardEffects";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Preloader from "@/components/Preloader";
+import ScrollProgress from "@/components/ScrollProgress";
+import ScrollTop from "@/components/ScrollTop";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -65,12 +69,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
+        <Preloader />
+        <ScrollProgress />
         <Header />
         <main id="main" className="pt-[var(--header-h)]">
           {children}
         </main>
         <Footer />
         <WhatsAppFloat />
+        <ScrollTop />
+        <CardEffects />
       </body>
     </html>
   );

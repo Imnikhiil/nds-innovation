@@ -6,7 +6,7 @@ export const PRICING_HINT = {
 };
 
 export const STATS = [
-  { value: "4+", label: "Live Projects" },
+  { value: "5+", label: "Live Projects" },
   { value: "Free", label: "Consultation" },
   { value: "24hr", label: "Response Time" },
 ] as const;
@@ -224,6 +224,17 @@ export const PROJECTS: readonly Project[] = [
       "Client site with panel redirect tracking, eligibility checks, live studies showcase, project brief flow, and secure respondent routing for quantitative & qualitative research.",
     tags: ["Website", "Redirect Tracking"],
     href: "https://myapexinsights.com/",
+  },
+  {
+    slug: "op-kids-institute",
+    kind: "Live",
+    category: "Client Website",
+    title: "OP Kids Pre School & OP Institute",
+    tagline: "One website for two education brands — preschool and coaching institute, Mahavir Enclave, Delhi.",
+    description:
+      "Dual-brand school site with events & gallery, parent feedback, admission enquiries, video stories, and a role-based admin panel with brand-wise push alerts for the management team.",
+    tags: ["Next.js", "Supabase"],
+    href: "https://www.opkidsschool.in/",
   },
   {
     slug: "nds-innovation",
