@@ -5,19 +5,40 @@ import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 
 // Purane site jaisa preloader: logo pulse + progress bar.
-// Page "load" ke 500ms baad hide, aur 2.8s max par force-hide.
+// Page "load" ke 300ms baad hide, aur 2.8s max par force-hide.
+// layout.tsx ki inline script bhi yahi key padhti hai
+const SEEN_KEY = "nds-preloaded";
+
 export default function Preloader() {
   const [hidden, setHidden] = useState(false);
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    const hide = () => setHidden(true);
+    // Sirf session ki pehli visit par dikhao. Layout ki chhoti script pehle hi CSS se chhupa deti hai
+    // (flash na ho), yahan bas DOM se hata dete hain.
+    try {
+      if (sessionStorage.getItem(SEEN_KEY)) {
+        setGone(true);
+        return;
+      }
+    } catch {
+      /* private mode: dikha do */
+    }
+
+    const hide = () => {
+      setHidden(true);
+      try {
+        sessionStorage.setItem(SEEN_KEY, "1");
+      } catch {
+        /* ignore */
+      }
+    };
     const timers: ReturnType<typeof setTimeout>[] = [];
 
     if (document.readyState === "complete") {
-      timers.push(setTimeout(hide, 500));
+      timers.push(setTimeout(hide, 300));
     } else {
-      const onLoad = () => timers.push(setTimeout(hide, 500));
+      const onLoad = () => timers.push(setTimeout(hide, 300));
       window.addEventListener("load", onLoad, { once: true });
       timers.push(setTimeout(hide, 2800));
       return () => {

@@ -5,6 +5,7 @@ import CompareSlider from "@/components/CompareSlider";
 import Container from "@/components/Container";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroMockup from "@/components/HeroMockup";
+import Icon from "@/components/Icon";
 import HeroParticles from "@/components/HeroParticles";
 import Reveal from "@/components/Reveal";
 import ProcessTimeline from "@/components/ProcessTimeline";
@@ -123,9 +124,7 @@ export default function Home() {
             {SERVICES.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 0.07} className="h-full">
                 <Card>
-                  <div className="text-3xl" aria-hidden="true">
-                    {s.icon}
-                  </div>
+                  <Icon name={s.icon} tile />
                   <h3 className="mt-4 font-display text-lg font-bold">{s.title}</h3>
                   <p className="mt-2 text-sm text-fg-dim">{s.short}</p>
                   <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -170,9 +169,7 @@ export default function Home() {
             {WHY.map((w, i) => (
               <Reveal key={w.title} delay={i * 0.07} className="h-full">
                 <Card tilt>
-                  <div className="text-2xl" aria-hidden="true">
-                    {w.icon}
-                  </div>
+                  <Icon name={w.icon} tile />
                   <h3 className="mt-3 font-display text-[1rem] font-bold">{w.title}</h3>
                   <p className="mt-2 text-sm text-fg-dim">{w.text}</p>
                 </Card>

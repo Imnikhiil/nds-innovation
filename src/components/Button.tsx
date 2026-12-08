@@ -15,9 +15,10 @@ const base =
   "btn-fx relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-smooth active:scale-[0.98]";
 
 const variants = {
-  primary: "btn-fx-primary bg-fg text-base hover:bg-white hover:-translate-y-0.5",
+  primary:
+    "btn-fx-primary bg-accent-btn text-white shadow-[0_8px_24px_-8px_rgba(17,103,238,0.7)] hover:bg-accent-btn-hover hover:-translate-y-0.5",
   outline:
-    "border border-line-strong text-fg hover:bg-white/5 hover:border-white/30 hover:-translate-y-0.5",
+    "border border-line-strong text-fg hover:bg-accent/10 hover:border-accent/50 hover:-translate-y-0.5",
 } as const;
 
 export default function Button({

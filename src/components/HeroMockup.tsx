@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 
 // Browser mockup carousel + 4 floating badges (desktop par float, mobile/tablet par grid).
@@ -14,10 +15,10 @@ const SLIDES = [
 ] as const;
 
 const BADGES = [
-  { icon: "🌐", title: "Websites", sub: "Fast & Responsive" },
-  { icon: "📱", title: "PWA Apps", sub: "Installable" },
-  { icon: "🛒", title: "E-Commerce", sub: "Sell Online" },
-  { icon: "⚡", title: "5+ Live", sub: "Real projects" },
+  { icon: "globe", title: "Websites", sub: "Fast & Responsive" },
+  { icon: "smartphone", title: "PWA Apps", sub: "Installable" },
+  { icon: "cart", title: "E-Commerce", sub: "Sell Online" },
+  { icon: "zap", title: "5+ Live", sub: "Real projects" },
 ] as const;
 
 export default function HeroMockup() {
@@ -62,7 +63,9 @@ export default function HeroMockup() {
 
       {BADGES.map((b, i) => (
         <div key={b.title} className={`float-badge badge-${i + 1}`}>
-          <span aria-hidden="true">{b.icon}</span>
+          <span className="flex text-accent" aria-hidden="true">
+            <Icon name={b.icon} className="h-6 w-6" />
+          </span>
           <div>
             <strong>{b.title}</strong>
             <small>{b.sub}</small>

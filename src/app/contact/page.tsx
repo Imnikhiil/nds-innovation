@@ -3,6 +3,7 @@ import Link from "next/link";
 import Card from "@/components/Card";
 import Container from "@/components/Container";
 import ContactForm from "@/components/ContactForm";
+import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { REGULAR_PACKAGES, STUDENT_PACKAGES } from "@/lib/packages";
@@ -10,19 +11,19 @@ import { SITE, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Talk to ${SITE.name} — free consultation, reply within 24 hours on WhatsApp or email. Delhi, India.`,
+  description: `${SITE.name} se baat karo — free consultation, reply within 24 hours on WhatsApp ya email. Delhi, India.`,
   alternates: { canonical: "/contact" },
 };
 
 const instagramHandle = SITE.instagram.split("/").filter(Boolean).pop();
 
 const DETAILS = [
-  { icon: "📧", label: "Email Me", value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: "📞", label: "Call Me", value: SITE.phone, href: `tel:+${SITE.whatsapp}` },
-  { icon: "💬", label: "WhatsApp", value: SITE.phone, href: waLink() },
-  { icon: "📸", label: "Instagram", value: `@${instagramHandle}`, href: SITE.instagram },
-  { icon: "📍", label: "Based In", value: "Delhi, India — remote clients welcome", href: null },
-  { icon: "🕐", label: "Available", value: "Mon – Sat: 10:00 AM – 7:00 PM IST", href: null },
+  { icon: "mail", label: "Email Me", value: SITE.email, href: `mailto:${SITE.email}` },
+  { icon: "phone", label: "Call Me", value: SITE.phone, href: `tel:+${SITE.whatsapp}` },
+  { icon: "message", label: "WhatsApp", value: SITE.phone, href: waLink() },
+  { icon: "instagram", label: "Instagram", value: `@${instagramHandle}`, href: SITE.instagram },
+  { icon: "pin", label: "Based In", value: "Delhi, India — remote clients welcome", href: null },
+  { icon: "clock", label: "Available", value: "Mon – Sat: 10:00 AM – 7:00 PM IST", href: null },
 ] as const;
 
 function PackageList({ title, items }: { title: string; items: readonly { name: string; price: string }[] }) {
@@ -67,9 +68,7 @@ export default function ContactPage() {
                 <ul className="mt-6 space-y-4">
                   {DETAILS.map((d) => (
                     <li key={d.label} className="flex items-start gap-3">
-                      <span className="text-xl" aria-hidden="true">
-                        {d.icon}
-                      </span>
+                      <Icon name={d.icon} tile small />
                       <div className="min-w-0">
                         <div className="text-xs text-fg-faint">{d.label}</div>
                         {d.href ? (

@@ -1,4 +1,4 @@
-// Saara site content ek jagah. Text badalna ho to sirf yahin badlo.
+// Saara site content ek jagah. (icon = Icon.tsx ka key, emoji nahi) Text badalna ho to sirf yahin badlo.
 
 export const PRICING_HINT = {
   business: "₹7,999",
@@ -26,7 +26,7 @@ export type Service = {
 export const SERVICES: readonly Service[] = [
   {
     slug: "website",
-    icon: "🌐",
+    icon: "globe",
     title: "Website Development",
     short: "Fast, mobile-friendly sites for businesses, portfolios, and landing pages.",
     highlights: ["Business & Portfolio Sites", "Landing Pages", "SEO Optimized"],
@@ -42,7 +42,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     slug: "pwa",
-    icon: "📱",
+    icon: "smartphone",
     title: "PWA App Development",
     short: "Web apps that install on phones — works offline, no Play Store needed.",
     highlights: ["Progressive Web Apps", "Offline Support", "Push Notifications"],
@@ -58,7 +58,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     slug: "ecommerce",
-    icon: "🛒",
+    icon: "cart",
     title: "E-Commerce Solutions",
     short: "Online stores with cart, payments, and order alerts on WhatsApp.",
     highlights: ["Online Store Setup", "Payment Integration", "Order Management"],
@@ -74,7 +74,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     slug: "uiux",
-    icon: "🎨",
+    icon: "palette",
     title: "UI/UX Design",
     short: "Wireframes and mockups before code — so you know what you're getting.",
     highlights: ["Wireframes & Mockups", "User Experience", "Brand Identity"],
@@ -90,7 +90,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     slug: "maintenance",
-    icon: "🔧",
+    icon: "wrench",
     title: "Web Maintenance",
     short: "Updates, bug fixes, and small changes after launch — monthly plans available.",
     highlights: ["Regular Updates", "Bug Fixes", "Performance Tuning"],
@@ -106,7 +106,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     slug: "custom",
-    icon: "⚡",
+    icon: "zap",
     title: "Custom Digital Solutions",
     short: "Dashboards, portals, tools — when a template package doesn't fit.",
     highlights: ["Custom Web Apps", "API Integration", "Business Automation"],
@@ -124,22 +124,22 @@ export const SERVICES: readonly Service[] = [
 
 export const WHY = [
   {
-    icon: "💎",
+    icon: "code",
     title: "Clean Work",
     text: "Readable code, tested on mobile, no half-finished pages handed over.",
   },
   {
-    icon: "🎯",
+    icon: "target",
     title: "Personal Attention",
     text: "One client at a time gets my full focus — not juggling ten projects.",
   },
   {
-    icon: "🤝",
+    icon: "message",
     title: "Clear Communication",
     text: "Transparent pricing, real timelines, and direct updates throughout your project.",
   },
   {
-    icon: "🚀",
+    icon: "rocket",
     title: "Fast Delivery",
     text: "Efficient workflow, on-time delivery — jaldi aur sahi, dono ek saath.",
   },

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import Container from "@/components/Container";
+import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
@@ -11,28 +12,28 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${SITE.founder} is a solo freelance web developer based in Delhi, India. Websites, PWAs and campus tools — direct contact, no agency.`,
+  description: `${SITE.founder} ek solo freelance web developer hai (Delhi, India). Websites, PWAs aur campus tools — direct contact, no agency.`,
   alternates: { canonical: "/about" },
 };
 
 const VALUES = [
   {
-    icon: "💎",
+    icon: "gem",
     title: "Quality Over Everything",
-    text: "I'd rather do one project perfectly than ten projects poorly. Every detail matters.",
+    text: "I'd rather do one project perfectly than ten projects poorly. Har detail matter karti hai.",
   },
   {
-    icon: "🔍",
+    icon: "search",
     title: "Transparency",
     text: "Clear pricing, no hidden costs, and open communication at every step.",
   },
   {
-    icon: "📚",
+    icon: "book",
     title: "Always Learning",
     text: "I pick up new tools when a project needs them — not for buzzword slides.",
   },
   {
-    icon: "🤝",
+    icon: "trend",
     title: "Your Success = My Success",
     text: "If your site works well, you'll refer me. Simple as that.",
   },
@@ -124,9 +125,7 @@ export default function AboutPage() {
             {VALUES.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.07} className="h-full">
                 <Card tilt>
-                  <div className="text-2xl" aria-hidden="true">
-                    {v.icon}
-                  </div>
+                  <Icon name={v.icon} tile />
                   <h3 className="mt-3 font-display text-[1rem] font-bold">{v.title}</h3>
                   <p className="mt-2 text-sm text-fg-dim">{v.text}</p>
                 </Card>
