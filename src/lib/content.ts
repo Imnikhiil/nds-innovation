@@ -1,8 +1,8 @@
 // Saara site content ek jagah. Text badalna ho to sirf yahin badlo.
 
 export const PRICING_HINT = {
-  business: "₹18,999",
-  student: "₹3,499",
+  business: "₹7,999",
+  student: "₹1,999",
 };
 
 export const STATS = [
@@ -141,7 +141,7 @@ export const WHY = [
   {
     icon: "🚀",
     title: "Fast Delivery",
-    text: "Efficient workflow, on-time delivery — fast and done right, both together.",
+    text: "Efficient workflow, on-time delivery — jaldi aur sahi, dono ek saath.",
   },
 ] as const;
 
@@ -158,14 +158,14 @@ export const PROCESS = [
     title: "Launch",
     text: "Deploy, hand over files, and fix anything that breaks in the first month.",
   },
-  { step: "05", title: "Support", text: "I'm here after launch too. Always just a message away." },
+  { step: "05", title: "Support", text: "I'm here after launch too. Hamesha ek message door." },
 ] as const;
 
 export const COMMITMENTS = [
   {
     step: "01",
     title: "On-Time Delivery",
-    text: "I respect your time. Clear deadlines, regular updates — I keep my word.",
+    text: "I respect your time. Clear deadlines, regular updates — waada nibhata hoon.",
   },
   {
     step: "02",
@@ -175,7 +175,7 @@ export const COMMITMENTS = [
   {
     step: "03",
     title: "Post-Launch Support",
-    text: "I'm still here after launch. Bug fixes, updates, questions — I'll handle all of it.",
+    text: "Launch ke baad bhi main hoon. Bug fix, updates, questions — sab handle karunga.",
   },
 ] as const;
 

@@ -5,7 +5,7 @@ export const SITE = {
   name: "NDS Innovation",
   tagline: "Freelance Web Developer",
   description:
-    "Freelance websites, PWA apps & e-commerce by Nikhil. Business from ₹18,999 · Students from ₹3,499. Free consultation on WhatsApp.",
+    "Freelance websites, PWA apps & e-commerce by Nikhil. Business from ₹7,999 · Students from ₹1,999. Free consultation on WhatsApp.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   founder: "Nikhil",
   // TODO: domain milne ke baad hello@yourdomain.com se replace karna
