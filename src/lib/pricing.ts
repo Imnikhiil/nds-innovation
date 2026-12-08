@@ -171,28 +171,28 @@ export const DEAL_STEPS = [
 
 export const PRICING_FAQ = [
   {
-    q: "Domain aur hosting kaun lega?",
-    a: "Aap apna domain khud register kar sakte ho (GoDaddy, Namecheap, etc.) — main setup guide dunga. Hosting ke liye free tier options (Render, Netlify, Vercel) ya paid hosting — project ke hisaab se suggest karunga. Domain aapke naam pe hi rahega.",
+    q: "Who arranges the domain and hosting?",
+    a: "You can register your domain yourself (GoDaddy, Namecheap, etc.) — I'll give you a setup guide. For hosting, I'll suggest free-tier options (Render, Netlify, Vercel) or paid hosting depending on the project. The domain always stays in your name.",
   },
   {
-    q: "Payment kaise hoti hai?",
-    a: "50% advance se project start hota hai, 50% delivery pe — UPI / bank transfer / Google Pay. Package confirm hone ke baad invoice-style summary WhatsApp pe bhej deta hoon.",
+    q: "How does payment work?",
+    a: "The project starts with a 50% advance and the other 50% is due on delivery — UPI / bank transfer / Google Pay. Once the package is confirmed, I'll send an invoice-style summary on WhatsApp.",
   },
   {
-    q: "Kitne revisions milte hain?",
-    a: "Har package mein fixed revision rounds hain (1–3). Scope ke andar changes included hain. Naye pages ya major redesign alag quote pe hote hain — pehle se clear rahega.",
+    q: "How many revisions do I get?",
+    a: "Every package has a fixed number of revision rounds (1–3). Changes within the scope are included. New pages or a major redesign are quoted separately — this is made clear up front.",
   },
   {
-    q: "Student offer ke liye college ID chahiye?",
-    a: "Haan — valid college ID (photo on WhatsApp) required hai student packages ke liye. Student scope regular packages se chhota hota hai: kam pages, kam revisions, portfolio/club/project focus.",
+    q: "Do I need a college ID for the student offer?",
+    a: "Yes — a valid college ID (photo on WhatsApp) is required for student packages. Student scope is smaller than the regular packages: fewer pages, fewer revisions, focused on portfolio/club/project work.",
   },
   {
-    q: "Delivery time delay ho sakti hai?",
-    a: "Timeline package ke saath clear hoti hai. Agar aap content (text, photos) late bhejoge to delivery shift ho sakti hai — isliye main shuru se checklist share karta hoon. Updates WhatsApp pe milte rahenge.",
+    q: "Can delivery get delayed?",
+    a: "The timeline is agreed along with the package. If you send content (text, photos) late, delivery may shift — that's why I share a checklist from the start. You'll get updates on WhatsApp throughout.",
   },
   {
-    q: "Launch ke baad support milta hai?",
-    a: "Business & E-Commerce packages mein 30-day bug support included hai. Uske baad monthly maintenance (from ₹1,499/mo) ya one-time fixes — jo suit kare.",
+    q: "Do I get support after launch?",
+    a: "Business & E-Commerce packages include 30-day bug support. After that, there's monthly maintenance (from ₹1,499/mo) or one-time fixes — whichever suits you.",
   },
 ] as const;
 

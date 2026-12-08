@@ -13,16 +13,16 @@ const field =
 async function List() {
   await requireOwner();
   const db = getAdminClient();
-  if (!db) return <p className="text-fg-dim">SUPABASE_SERVICE_ROLE_KEY set nahi hai.</p>;
+  if (!db) return <p className="text-fg-dim">SUPABASE_SERVICE_ROLE_KEY is not set.</p>;
 
   const { data, error } = await db
     .from("testimonials")
     .select("id, name, role, quote, approved")
     .order("created_at", { ascending: false });
-  if (error) return <p className="text-red-400">Load nahi hua: {error.message}</p>;
+  if (error) return <p className="text-red-400">Failed to load: {error.message}</p>;
 
   const items = (data ?? []) as T[];
-  if (items.length === 0) return <p className="text-fg-dim">Abhi koi testimonial nahi.</p>;
+  if (items.length === 0) return <p className="text-fg-dim">No testimonials yet.</p>;
 
   return (
     <ul className="space-y-4">
@@ -80,7 +80,7 @@ export default function AdminTestimonialsPage() {
         >
           <h2 className="font-display text-lg font-bold">Add testimonial</h2>
           <p className="text-xs text-fg-faint">
-            Sirf wahi daalo jiski client ne written permission di ho (WhatsApp/email screenshot).
+            Only add testimonials the client has given written permission for (WhatsApp/email screenshot).
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-medium">
@@ -98,7 +98,7 @@ export default function AdminTestimonialsPage() {
           </label>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="approved" className="h-4 w-4 accent-white" />
-            Abhi site pe dikhao (approve)
+            Show on the site now (approve)
           </label>
           <button
             type="submit"

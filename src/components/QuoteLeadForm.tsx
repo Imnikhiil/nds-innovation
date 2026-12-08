@@ -61,7 +61,7 @@ export default function QuoteLeadForm({ quote }: { quote: QuoteSummary }) {
         role="status"
         className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-left text-sm text-emerald-300"
       >
-        Quote save ho gaya! Main jaldi contact karunga.
+        Quote saved! I&apos;ll contact you soon.
       </p>
     );
   }

@@ -41,22 +41,22 @@ async function Leads() {
   await connection();
   await requireOwner();
   const db = getAdminClient();
-  if (!db) return <p className="text-fg-dim">SUPABASE_SERVICE_ROLE_KEY set nahi hai.</p>;
+  if (!db) return <p className="text-fg-dim">SUPABASE_SERVICE_ROLE_KEY </p>;
 
   const { data, error } = await db
     .from("leads")
     .select("id, created_at, source, name, email, phone, service, budget, message, quote, status, notes")
     .order("created_at", { ascending: false })
     .limit(200);
-  if (error) return <p className="text-red-400">Load nahi hua: {error.message}</p>;
+  if (error) return <p className="text-red-400">Failed to load: {error.message}</p>;
 
   const leads = (data ?? []) as Lead[];
-  if (leads.length === 0) return <p className="text-fg-dim">Abhi koi lead nahi.</p>;
+  if (leads.length === 0) return <p className="text-fg-dim">yet</p>;
 
   return (
     <>
       <p className="mb-4 text-sm text-fg-dim">
-        Total {leads.length} lead{leads.length > 1 ? "s" : ""} (latest pehle)
+        Total {leads.length} lead{leads.length > 1 ? "s" : ""} (latest first)
       </p>
       <ul className="space-y-4">
         {leads.map((l) => (

@@ -121,9 +121,8 @@ export default function PricingPage() {
                 </span>
                 <h3 className="mt-3 font-display text-xl font-bold">Custom Solution</h3>
                 <p className="mt-2 flex-1 text-sm text-fg-dim">
-                  Portals, dashboards, multi-login apps, or anything unique — jo package mein fit na
-                  ho, woh yahan se shuru hota hai. Pehle baat karte hain, phir scope aur price clear
-                  karte hain.
+                  Portals, dashboards, multi-login apps, or anything unique — if it doesn&apos;t fit
+a package, it starts here. We talk first, then agree on scope and price.
                 </p>
                 <ul className="mt-4 space-y-1 text-sm text-fg-dim">
                   <li>✓ Tailored to your needs</li>
@@ -216,7 +215,7 @@ export default function PricingPage() {
                 Student <span className="gradient-text">Packages</span>
               </>
             }
-            subtitle="Har service ka alag student price — placement, project ya club, sab ke liye budget-friendly."
+            subtitle="A separate student price for every service — budget-friendly for placements, projects and clubs."
           />
           <ul className="mb-10 flex flex-wrap justify-center gap-2" aria-label="Student offer terms">
             {STUDENT_PERKS.map((p) => (
@@ -252,7 +251,7 @@ export default function PricingPage() {
                 Pricing <span className="gradient-text">FAQ</span>
               </>
             }
-            subtitle="Jo sawal sabse zyada aate hain — pehle yahan dekho, phir WhatsApp karo."
+            subtitle="The questions I get asked most — check here first, then message me on WhatsApp."
           />
           <Reveal>
             <Faq items={PRICING_FAQ} />
@@ -268,7 +267,7 @@ export default function PricingPage() {
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Ready to Start?</h2>
               <p className="mx-auto mt-4 max-w-xl text-fg-dim">
                 Most clients pick the Business Website (₹18,999) — students can start from ₹3,499.
-                Aaj message karo, kal plan clear.
+                Message me today, get a clear plan tomorrow.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Button href={waLink()}>Book on WhatsApp →</Button>

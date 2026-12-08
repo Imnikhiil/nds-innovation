@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `${SITE.name} services: website development, PWA apps, e-commerce, UI/UX design, maintenance aur custom web solutions — Delhi se, clients anywhere.`,
+  description: `${SITE.name} services: website development, PWA apps, e-commerce, UI/UX design, maintenance and custom web solutions — based in Delhi, serving clients anywhere.`,
   alternates: { canonical: "/services" },
 };
 
@@ -70,8 +70,8 @@ export default function ServicesPage() {
             <div className="rounded-3xl border border-line-strong bg-card px-6 py-12 text-center shadow-card sm:px-12">
               <h2 className="text-3xl font-extrabold tracking-tight">Not Sure What You Need?</h2>
               <p className="mx-auto mt-4 max-w-xl text-fg-dim">
-                Let&apos;s chat — free consultation, no pressure. Bas ek baat karo, baaki main dekh
-                lunga.
+                Let&apos;s chat — free consultation, no pressure. Just tell me what you need and
+I&apos;ll take care of the rest.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Button href="/pricing">See Packages &amp; Prices →</Button>

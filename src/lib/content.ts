@@ -141,7 +141,7 @@ export const WHY = [
   {
     icon: "🚀",
     title: "Fast Delivery",
-    text: "Efficient workflow, on-time delivery — jaldi aur sahi, dono ek saath.",
+    text: "Efficient workflow, on-time delivery — fast and done right, both together.",
   },
 ] as const;
 
@@ -158,14 +158,14 @@ export const PROCESS = [
     title: "Launch",
     text: "Deploy, hand over files, and fix anything that breaks in the first month.",
   },
-  { step: "05", title: "Support", text: "I'm here after launch too. Hamesha ek message door." },
+  { step: "05", title: "Support", text: "I'm here after launch too. Always just a message away." },
 ] as const;
 
 export const COMMITMENTS = [
   {
     step: "01",
     title: "On-Time Delivery",
-    text: "I respect your time. Clear deadlines, regular updates — waada nibhata hoon.",
+    text: "I respect your time. Clear deadlines, regular updates — I keep my word.",
   },
   {
     step: "02",
@@ -175,7 +175,7 @@ export const COMMITMENTS = [
   {
     step: "03",
     title: "Post-Launch Support",
-    text: "Launch ke baad bhi main hoon. Bug fix, updates, questions — sab handle karunga.",
+    text: "I'm still here after launch. Bug fixes, updates, questions — I'll handle all of it.",
   },
 ] as const;
 

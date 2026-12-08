@@ -71,8 +71,8 @@ export default function PortfolioPage() {
                 Have a Project in Mind?
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-fg-dim">
-                Your project could be next. I&apos;m actively taking on new clients — chaliye shuru
-                karte hain!
+                Your project could be next. I&apos;m actively taking on new clients — let&apos;s get
+started!
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Button href="/contact">Start Your Project →</Button>

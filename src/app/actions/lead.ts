@@ -33,14 +33,14 @@ export async function submitLead(fd: FormData): Promise<LeadResult> {
   if (name.length < 2) return { ok: false, error: "Please enter your name." };
   if (email && !EMAIL_RE.test(email)) return { ok: false, error: "Please enter a valid email." };
   if (phone && phone.replace(/\D/g, "").length < 10)
-    return { ok: false, error: "Phone number kam se kam 10 digits ka hona chahiye." };
+    return { ok: false, error: "Phone number must be at least 10 digits." };
 
   if (source === "contact") {
     if (!email) return { ok: false, error: "Please enter your email." };
     if (!service) return { ok: false, error: "Please select a service." };
     if (message.length < 10) return { ok: false, error: "Please describe your project (min 10 characters)." };
   } else if (!email && !phone) {
-    return { ok: false, error: "Email ya phone number do, taaki main contact kar sakun." };
+    return { ok: false, error: "Please enter an email or phone number so I can contact you." };
   }
 
   // Quote JSON: sirf chhota valid object
@@ -61,12 +61,12 @@ export async function submitLead(fd: FormData): Promise<LeadResult> {
 
   const token = str(fd, "turnstile", 2048) || null;
   if (!(await verifyTurnstile(token, ip))) {
-    return { ok: false, error: "Spam check fail hua. Page refresh karke dobara try karo." };
+    return { ok: false, error: "Spam check failed. Please refresh the page and try again." };
   }
 
   const db = getAdminClient();
   if (!db) {
-    return { ok: false, error: "Form abhi setup mein hai. Please WhatsApp ya email se contact karo." };
+    return { ok: false, error: "The form is still being set up. Please contact me on WhatsApp or by email." };
   }
 
   const ipHash = ip
@@ -84,7 +84,7 @@ export async function submitLead(fd: FormData): Promise<LeadResult> {
       .eq("ip_hash", ipHash)
       .gte("created_at", since);
     if ((count ?? 0) >= 5) {
-      return { ok: false, error: "Bahut zyada requests. Thodi der baad try karo ya WhatsApp karo." };
+      return { ok: false, error: "Too many requests. Please try again in a while or message me on WhatsApp." };
     }
   }
 
@@ -104,7 +104,7 @@ export async function submitLead(fd: FormData): Promise<LeadResult> {
   const { error } = await db.from("leads").insert(row);
   if (error) {
     console.error("lead insert failed", error.message);
-    return { ok: false, error: "Save nahi ho paya. Please WhatsApp se contact karo." };
+    return { ok: false, error: "Could not save your message. Please contact me on WhatsApp." };
   }
 
   // Email response ke baad bhejo (user ko wait na karna pade)

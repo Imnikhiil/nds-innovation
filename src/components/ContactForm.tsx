@@ -27,7 +27,7 @@ function validate(f: Fields): Errors {
   if (f.name.trim().length < 2) e.name = "Please enter your name";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Please enter a valid email";
   if (f.phone.trim() && f.phone.replace(/\D/g, "").length < 10)
-    e.phone = "Phone number kam se kam 10 digits ka hona chahiye";
+    e.phone = "Phone number must be at least 10 digits";
   if (!f.service) e.service = "Select a service";
   if (f.message.trim().length < 10) e.message = "Please describe your project (min 10 characters)";
   return e;
@@ -88,9 +88,9 @@ export default function ContactForm() {
     return (
       <div role="status" aria-live="polite" className="space-y-4">
         <p className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
-          Thanks! Aapka message mil gaya. Main 24 ghante ke andar reply karunga.
+          Thanks! I got your message. I&apos;ll reply within 24 hours.
         </p>
-        <p className="text-sm text-fg-dim">Jaldi baat karni ho to WhatsApp pe bhi message bhej do:</p>
+        <p className="text-sm text-fg-dim">Need a quick answer? Message me on WhatsApp too:</p>
         <div className="flex flex-wrap gap-3">
           <a
             href={waLink(saved.waText)}
@@ -281,14 +281,14 @@ export default function ContactForm() {
               rel="noopener noreferrer"
               className="font-semibold underline underline-offset-4"
             >
-              WhatsApp pe bhej do →
+              Send on WhatsApp →
             </a>
           </div>
         ) : null}
       </div>
 
       <p className="text-xs text-fg-faint">
-        Aapki details sirf reply karne ke liye use hoti hain. Ya seedha email karo:{" "}
+        Your details are used only to reply to you. Or email me directly:{" "}
         <a href={`mailto:${SITE.email}`} className="underline underline-offset-2 hover:text-fg">
           {SITE.email}
         </a>

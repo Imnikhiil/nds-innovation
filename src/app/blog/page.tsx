@@ -24,12 +24,12 @@ export default function BlogPage() {
             Tips, Guides &amp; <span className="gradient-text">Insights</span>
           </>
         }
-        subtitle="Web development, SEO, freelancing aur student career — simple language mein."
+        subtitle="Web development, SEO, freelancing and student careers — in simple language."
       />
       <section className="section-y">
         <Container>
           {posts.length === 0 ? (
-            <p className="text-center text-fg-dim">Posts jaldi aa rahi hain.</p>
+            <p className="text-center text-fg-dim">Posts coming soon.</p>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((p, i) => (

@@ -14,10 +14,10 @@ export default function NotFound() {
       <Container className="text-center">
         <p className="font-display text-7xl font-extrabold text-fg-faint sm:text-8xl">404</p>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Ye page nahi mila
+          Page not found
         </h1>
         <p className="mx-auto mt-4 max-w-md text-fg-dim">
-          Link galat ho sakta hai ya page hata diya gaya ho. Home page se dobara try karo.
+          The link may be wrong, or the page may have been removed. Try again from the home page.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button href="/">Back to Home</Button>

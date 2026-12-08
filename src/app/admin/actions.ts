@@ -14,8 +14,8 @@ export async function login(_prev: LoginState, fd: FormData): Promise<LoginState
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
 
   const supabase = await getSupabaseServer();
-  if (!supabase || !adminEmail) return { error: "Admin setup incomplete (env variables check karo)." };
-  if (!email || !password) return { error: "Email aur password dono daalo." };
+  if (!supabase || !adminEmail) return { error: "Admin setup incomplete (check your environment variables)." };
+  if (!email || !password) return { error: "Enter both email and password." };
   // Sirf owner email ko login try karne do
   if (email.toLowerCase() !== adminEmail) return { error: "Invalid email ya password." };
 
