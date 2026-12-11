@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import CardEffects from "@/components/CardEffects";
 import Footer from "@/components/Footer";
@@ -14,17 +14,10 @@ import "./globals.css";
 
 // Self-hosted by Next automatically — no render-blocking Google Fonts request.
 // Jakarta variable font hai, isliye 9 weights alag download nahi hote.
+// Headings, numbers, prices — sab isi ek font mein (pehle Syne tha: bahut wide/heavy lagta tha).
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
-  display: "swap",
-});
-
-// Syne sirf logo/accent ke liye
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
   display: "swap",
 });
 
@@ -60,7 +53,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${syne.variable}`} suppressHydrationWarning>
+    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
       <body className="bg-base font-sans text-fg antialiased">
         {/* Preloader pehle dekha ho to paint se pehle hi chhupa do (flash nahi hoga) */}
         <script

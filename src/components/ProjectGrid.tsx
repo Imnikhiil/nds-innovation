@@ -36,7 +36,7 @@ export default function ProjectGrid({ projects }: { projects: readonly ProjectIt
             aria-pressed={active === f}
             className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
               active === f
-                ? "border-fg bg-fg text-base"
+                ? "border-accent-btn bg-accent-btn text-white"
                 : "border-line-strong text-fg-dim hover:bg-white/5 hover:text-fg"
             }`}
           >

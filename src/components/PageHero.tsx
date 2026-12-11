@@ -14,7 +14,7 @@ export default function PageHero({ label, title, subtitle }: Props) {
     <section className="relative overflow-hidden border-b border-line">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(255,255,255,0.07),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(59,140,255,0.12),transparent)]"
       />
       <Container className="relative py-14 text-center sm:py-20">
         <Reveal>

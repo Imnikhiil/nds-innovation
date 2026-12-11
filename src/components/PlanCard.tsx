@@ -7,10 +7,10 @@ export default function PlanCard({ plan }: { plan: Plan }) {
   const isPrice = plan.price.startsWith("₹");
 
   return (
-    <Card tilt={!plan.popular} className={`flex flex-col ${plan.popular ? "border-line-strong ring-1 ring-white/20" : ""}`}>
+    <Card tilt={!plan.popular} className={`flex flex-col ${plan.popular ? "border-accent/40 ring-1 ring-accent/30" : ""}`}>
       <span
         className={`w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-          plan.popular ? "bg-fg text-base" : "bg-white/5 text-fg-dim"
+          plan.popular ? "bg-accent-btn text-white" : "bg-white/5 text-fg-dim"
         }`}
       >
         {plan.tag}
@@ -47,4 +47,4 @@ export default function PlanCard({ plan }: { plan: Plan }) {
       </Button>
     </Card>
   );
-}
+}CaseStudyTabs

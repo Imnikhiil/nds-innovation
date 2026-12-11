@@ -19,7 +19,7 @@ export default function CalculatorToggle() {
           onClick={() => setToggled(!open)}
           aria-expanded={open}
           aria-controls="calculator"
-          className="inline-flex items-center justify-center rounded-xl bg-fg px-5 py-2.5 text-sm font-semibold text-base transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:bg-white active:scale-[0.98]"
+          className="inline-flex items-center justify-center rounded-xl bg-accent-btn px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:bg-accent-btn-hover active:scale-[0.98]"
         >
           {open ? "Hide Calculator" : "Price Calculator"}
         </button>

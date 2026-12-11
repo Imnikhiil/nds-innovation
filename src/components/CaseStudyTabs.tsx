@@ -53,7 +53,7 @@ export default function CaseStudyTabs({ studies }: { studies: readonly CaseStudy
             onKeyDown={(e) => onKeyDown(e, i)}
             className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
               i === index
-                ? "border-fg bg-fg text-base"
+                ? "border-accent-btn bg-accent-btn text-white"
                 : "border-line-strong text-fg-dim hover:bg-white/5 hover:text-fg"
             }`}
           >

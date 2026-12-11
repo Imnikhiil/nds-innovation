@@ -95,8 +95,8 @@ export default function PriceCalculator() {
             className="mt-3 w-full accent-white"
           />
           <p className="mt-1 text-xs text-fg-faint">
-            Extra pages apply only to Landing (₹1,500/page) and Business (₹2,000/page after 5
-pages).
+            Extra pages sirf Landing (₹1,500/page) aur Business (₹2,000/page, 5 ke baad) pe judte
+            hain.
           </p>
         </div>
 
@@ -155,7 +155,7 @@ pages).
           href={result.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-base transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:bg-white"
+          className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-accent-btn px-5 py-3 text-sm font-semibold text-white transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:bg-accent-btn-hover"
         >
           Discuss on WhatsApp →
         </a>

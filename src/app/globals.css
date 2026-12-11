@@ -37,7 +37,10 @@
   --color-accent-btn-hover: var(--accent-btn-hover);
 
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-display: var(--font-syne), system-ui, sans-serif;
+  /* Display = Jakarta hi (Syne hata diya: wide letters, ajeeb numbers). Alag token isliye rakha ki baad mein badalna aasan ho */
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  /* 800 weight bahut heavy/wide dikhta tha — "font-extrabold" ab 700 deta hai (pure site mein ek saath) */
+  --font-weight-extrabold: 700;
 
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -52,6 +55,23 @@ html {
   scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+}
+
+/* Headings thodi tight tracking mein clean dikhti hain (utility tracking-* ho to wahi jeetti hai) */
+@layer base {
+  .font-display {
+    letter-spacing: -0.015em;
+  }
+}
+/* Card titles pehle Syne ke liye 1rem the; Jakarta narrow hai, isliye thode bade */
+.font-display.text-\[1rem\] {
+  font-size: 1.0625rem;
+}
+/* Saare form fields: focus par brand blue border */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
 }
 
 body {
@@ -317,7 +337,7 @@ body {
 }
 
 .hero-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(1.9rem, 4vw, 2.85rem);
   line-height: 1.22;
   letter-spacing: -0.025em;
@@ -360,7 +380,8 @@ body {
 .stat-item strong {
   display: block;
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--fg);
   font-variant-numeric: lining-nums;
 }
@@ -955,7 +976,7 @@ body {
   border-radius: 50%;
   background: var(--card);
   color: var(--fg-faint);
-  font-family: var(--font-syne), system-ui, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
   transition:
@@ -1246,7 +1267,7 @@ body {
 }
 
 .good-logo {
-  font-family: var(--font-syne), system-ui, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   font-weight: 800;
   font-size: 0.8rem;
   color: #FAFAF9;
@@ -1280,7 +1301,7 @@ body {
 }
 
 .good-hero h3 {
-  font-family: var(--font-syne), system-ui, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   color: #FAFAF9;
