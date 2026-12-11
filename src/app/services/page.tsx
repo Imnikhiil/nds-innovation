@@ -69,8 +69,8 @@ export default function ServicesPage() {
             <div className="rounded-3xl border border-line-strong bg-card px-6 py-12 text-center shadow-card sm:px-12">
               <h2 className="text-3xl font-extrabold tracking-tight">Not Sure What You Need?</h2>
               <p className="mx-auto mt-4 max-w-xl text-fg-dim">
-                Let&apos;s chat — free consultation, no pressure. Bas ek baat karo, baaki main dekh
-                lunga.
+                Let&apos;s chat — free consultation, no pressure. Tell me what you need and I&apos;ll take
+                care of the rest.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Button href="/pricing">See Packages &amp; Prices →</Button>

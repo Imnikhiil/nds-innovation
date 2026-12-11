@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Button from "@/components/Button";
 import Container from "@/components/Container";
-import { mdxComponents } from "@/components/mdx";
+import { getHeadings, mdxComponents } from "@/components/mdx";
 import PostCard from "@/components/PostCard";
 import { formatDate, getAllPosts, getPost, getRelated } from "@/lib/blog";
 import { SITE, waLink } from "@/lib/site";
@@ -45,6 +45,15 @@ export default async function PostPage({ params }: Props) {
 
   const related = getRelated(post.slug, post.tags);
   const url = `${SITE.url}/blog/${post.slug}`;
+  const headings = getHeadings(post.content);
+
+  const shareUrl = encodeURIComponent(url);
+  const shareText = encodeURIComponent(post.title);
+  const shareLinks = [
+    { label: "WhatsApp", href: `https://wa.me/?text=${shareText}%20${shareUrl}` },
+    { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}` },
+    { label: "X", href: `https://x.com/intent/post?text=${shareText}&url=${shareUrl}` },
+  ];
 
   const jsonLd = [
     {
@@ -120,8 +129,43 @@ export default async function PostPage({ params }: Props) {
             </div>
           </header>
 
+          {headings.length >= 3 ? (
+            <nav
+              aria-label="Table of contents"
+              className="mt-8 rounded-2xl border border-line bg-card p-5"
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest text-fg-faint">
+                In this post
+              </p>
+              <ol className="mt-3 space-y-1.5 text-sm">
+                {headings.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`} className="text-fg-dim transition-colors hover:text-accent">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
+
           <div className="mt-10">
             <MDXRemote source={post.content} components={mdxComponents} />
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-line pt-6">
+            <span className="text-sm text-fg-faint">Share:</span>
+            {shareLinks.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-line-strong px-3.5 py-1.5 text-xs font-semibold text-fg-dim transition-colors hover:border-accent/50 hover:text-fg"
+              >
+                {l.label}
+              </a>
+            ))}
           </div>
 
           <aside className="mt-14 rounded-3xl border border-line-strong bg-card px-6 py-10 text-center shadow-card">

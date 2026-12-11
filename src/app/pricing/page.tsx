@@ -252,7 +252,7 @@ export default function PricingPage() {
                 Pricing <span className="gradient-text">FAQ</span>
               </>
             }
-            subtitle="Jo sawal sabse zyada aate hain — pehle yahan dekho, phir WhatsApp karo."
+            subtitle="The questions I get asked most — check here first, then message me on WhatsApp."
           />
           <Reveal>
             <Faq items={PRICING_FAQ} />
@@ -268,7 +268,7 @@ export default function PricingPage() {
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Ready to Start?</h2>
               <p className="mx-auto mt-4 max-w-xl text-fg-dim">
                 Most clients pick the Business Website (₹18,999) — students can start from ₹1,999.
-                Aaj message karo, kal plan clear.
+                Message me today and you&apos;ll have a clear plan tomorrow.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Button href={waLink()}>Book on WhatsApp →</Button>

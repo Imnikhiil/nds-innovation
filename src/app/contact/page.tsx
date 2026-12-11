@@ -11,7 +11,7 @@ import { SITE, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `${SITE.name} se baat karo — free consultation, reply within 24 hours on WhatsApp ya email. Delhi, India.`,
+  description: `Talk to ${SITE.name} — free consultation, reply within 24 hours on WhatsApp or email. Delhi, India.`,
   alternates: { canonical: "/contact" },
 };
 

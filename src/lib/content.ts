@@ -141,7 +141,7 @@ export const WHY = [
   {
     icon: "rocket",
     title: "Fast Delivery",
-    text: "Efficient workflow, on-time delivery — jaldi aur sahi, dono ek saath.",
+    text: "Efficient workflow and on-time delivery — fast and done right.",
   },
 ] as const;
 

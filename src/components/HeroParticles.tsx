@@ -17,7 +17,8 @@ type Particle = {
   proximity: number;
 };
 
-const GOLD = { r: 201, g: 168, b: 76 };
+// Brand blue (globals.css ke --accent se match)
+const ACCENT = { r: 59, g: 140, b: 255 };
 const LINK_DIST = 145;
 const REPEL_RADIUS = 130;
 const MOUSE_INFLUENCE = 200;
@@ -70,7 +71,9 @@ export default function HeroParticles() {
 
     const create = () => {
       particles = [];
-      const count = Math.min(90, Math.max(50, Math.round((w * h) / 10000)));
+      // Mobile par kam particles: links ka loop O(n²) hai, phone ki battery/CPU bachti hai
+      const small = w < 768;
+      const count = Math.min(small ? 32 : 90, Math.max(small ? 24 : 50, Math.round((w * h) / 10000)));
       for (let i = 0; i < count; i++) {
         const glow = Math.random() < 0.18;
         particles.push({
@@ -99,16 +102,16 @@ export default function HeroParticles() {
 
     const glowDot = (x: number, y: number, r: number, alpha: number) => {
       const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4);
-      g.addColorStop(0, `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, ${alpha * 0.9})`);
-      g.addColorStop(0.35, `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, ${alpha * 0.35})`);
-      g.addColorStop(1, `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, 0)`);
+      g.addColorStop(0, `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, ${alpha * 0.9})`);
+      g.addColorStop(0.35, `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, ${alpha * 0.35})`);
+      g.addColorStop(1, `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, 0)`);
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(x, y, r * 4, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, ${Math.min(alpha * 1.4, 0.45)})`;
+      ctx.fillStyle = `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, ${Math.min(alpha * 1.4, 0.45)})`;
       ctx.fill();
     };
 
@@ -124,9 +127,9 @@ export default function HeroParticles() {
 
       if (smoothX >= 0) {
         const aura = ctx.createRadialGradient(smoothX, smoothY, 0, smoothX, smoothY, MOUSE_INFLUENCE);
-        aura.addColorStop(0, `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, 0.06)`);
-        aura.addColorStop(0.5, `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, 0.02)`);
-        aura.addColorStop(1, `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, 0)`);
+        aura.addColorStop(0, `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, 0.06)`);
+        aura.addColorStop(0.5, `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, 0.02)`);
+        aura.addColorStop(1, `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, 0)`);
         ctx.fillStyle = aura;
         ctx.fillRect(0, 0, w, h);
       }
@@ -167,8 +170,8 @@ export default function HeroParticles() {
           const alpha = fade * (0.06 + boost * 0.14);
 
           const grad = ctx.createLinearGradient(p.x, p.y, p2.x, p2.y);
-          grad.addColorStop(0, `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, ${alpha * (0.6 + p.proximity * 0.8)})`);
-          grad.addColorStop(1, `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, ${alpha * (0.6 + p2.proximity * 0.8)})`);
+          grad.addColorStop(0, `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, ${alpha * (0.6 + p.proximity * 0.8)})`);
+          grad.addColorStop(1, `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, ${alpha * (0.6 + p2.proximity * 0.8)})`);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
@@ -185,7 +188,7 @@ export default function HeroParticles() {
         } else {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${GOLD.r}, ${GOLD.g}, ${GOLD.b}, ${alpha})`;
+          ctx.fillStyle = `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, ${alpha})`;
           ctx.fill();
         }
       }
@@ -197,11 +200,19 @@ export default function HeroParticles() {
       if (animId) cancelAnimationFrame(animId);
       resize();
       create();
+      lastW = w;
       animId = requestAnimationFrame(draw);
     };
 
+    // Mobile par scroll se address bar chhupne par "resize" aata hai — sirf width badle tab restart,
+    // warna particles baar-baar reset hoke jhatke se dikhte hain.
+    let lastW = 0;
+    const onResize = () => {
+      if (canvas.offsetWidth !== lastW) start();
+    };
+
     start();
-    window.addEventListener("resize", start);
+    window.addEventListener("resize", onResize);
 
     // Hero screen se bahar -> pause, wapas aaye -> resume
     const io = new IntersectionObserver(([entry]) => {
@@ -213,7 +224,7 @@ export default function HeroParticles() {
     return () => {
       cancelAnimationFrame(animId);
       io.disconnect();
-      window.removeEventListener("resize", start);
+      window.removeEventListener("resize", onResize);
       hero.removeEventListener("mousemove", onMove);
       hero.removeEventListener("mouseleave", onLeave);
     };
