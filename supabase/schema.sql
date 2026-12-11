@@ -35,13 +35,25 @@ create table if not exists public.testimonials (
   name        text not null,
   role        text not null default '',
   quote       text not null,
-  approved    boolean not null default false   -- true hone par hi site pe dikhega
+  approved    boolean not null default false,  -- true hone par hi site pe dikhega
+  rating      smallint not null default 5 check (rating between 1 and 5),
+  email       text,                            -- private (sirf admin)
+  project     text,
+  source      text not null default 'admin' check (source in ('admin', 'form')),
+  ip_hash     text                             -- rate limiting ke liye (hashed)
 );
 
-alter table public.testimonials enable row level security;
+-- Purani DB ke liye (table pehle se ho): naye columns jodo
+alter table public.testimonials
+  add column if not exists rating   smallint not null default 5 check (rating between 1 and 5),
+  add column if not exists email    text,
+  add column if not exists project  text,
+  add column if not exists source   text not null default 'admin' check (source in ('admin', 'form')),
+  add column if not exists ip_hash  text;
 
+create index if not exists testimonials_iphash_idx on public.testimonials (ip_hash, created_at desc);
+
+-- RLS ON + koi policy nahi + anon/authenticated ke grants hata diye = sirf server (service-role) padh/likh sakta hai.
+alter table public.testimonials enable row level security;
 drop policy if exists "public can read approved testimonials" on public.testimonials;
-create policy "public can read approved testimonials"
-  on public.testimonials for select
-  to anon, authenticated
-  using (approved = true);
+revoke all on public.testimonials from anon, authenticated;

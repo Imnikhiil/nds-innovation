@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Card from "@/components/Card";
+import DeviceModal, { type Shots } from "@/components/DeviceModal";
 
 export type ProjectItem = {
   slug: string;
@@ -16,6 +17,7 @@ export type ProjectItem = {
   href: string | null;
   filters: readonly string[];
   image?: string;
+  shots?: Shots;
   hasCaseStudy: boolean;
 };
 
@@ -23,6 +25,7 @@ const FILTERS = ["All", "Website", "Portal", "Client Work", "Concept"] as const;
 
 export default function ProjectGrid({ projects }: { projects: readonly ProjectItem[] }) {
   const [active, setActive] = useState<(typeof FILTERS)[number]>("All");
+  const [preview, setPreview] = useState<ProjectItem | null>(null);
   const shown = active === "All" ? projects : projects.filter((p) => p.filters.includes(active));
 
   return (
@@ -95,6 +98,15 @@ export default function ProjectGrid({ projects }: { projects: readonly ProjectIt
             </ul>
 
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+              {p.shots?.desktop || p.shots?.mobile ? (
+                <button
+                  type="button"
+                  onClick={() => setPreview(p)}
+                  className="text-accent transition-opacity hover:opacity-70"
+                >
+                  Preview ▢
+                </button>
+              ) : null}
               {p.href ? (
                 <a
                   href={p.href}
@@ -108,10 +120,7 @@ export default function ProjectGrid({ projects }: { projects: readonly ProjectIt
                 <span className="text-fg-faint">You&apos;re here →</span>
               ) : null}
               {p.hasCaseStudy ? (
-                <Link
-                  href={`/case-studies#${p.slug}`}
-                  className="transition-opacity hover:opacity-70"
-                >
+                <Link href={`/case-studies#${p.slug}`} className="transition-opacity hover:opacity-70">
                   Case Study →
                 </Link>
               ) : null}
@@ -119,6 +128,17 @@ export default function ProjectGrid({ projects }: { projects: readonly ProjectIt
           </Card>
         ))}
       </div>
+
+      {preview?.shots ? (
+        <DeviceModal
+          key={preview.slug}
+          title={preview.title}
+          category={preview.category}
+          href={preview.href}
+          shots={preview.shots}
+          onClose={() => setPreview(null)}
+        />
+      ) : null}
     </div>
   );
 }

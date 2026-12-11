@@ -1,9 +1,19 @@
+import Link from "next/link";
 import Card from "@/components/Card";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import { TESTIMONIALS } from "@/lib/content";
 import { getApprovedTestimonials } from "@/lib/testimonials";
+
+function Stars({ rating }: { rating: number }) {
+  return (
+    <div role="img" aria-label={`${rating} out of 5 stars`} className="tracking-wide">
+      <span className="text-amber-400">{"★".repeat(rating)}</span>
+      <span className="text-white/15">{"★".repeat(5 - rating)}</span>
+    </div>
+  );
+}
 
 // content.ts ke verified + admin se approve hue (DB) testimonials. Kuch bhi na ho to section hi nahi dikhta.
 export default async function TestimonialsSection() {
@@ -12,6 +22,7 @@ export default async function TestimonialsSection() {
     quote,
     name,
     role,
+    rating: 5,
   }));
   const reviews = [...staticOnes, ...fromDb].slice(0, 6);
 
@@ -33,9 +44,7 @@ export default async function TestimonialsSection() {
           {reviews.map((t, i) => (
             <Reveal key={`${t.name}-${i}`} delay={i * 0.08} className="h-full">
               <Card className="flex flex-col">
-                <div className="text-amber-400" role="img" aria-label="5 out of 5 stars">
-                  ★★★★★
-                </div>
+                <Stars rating={t.rating} />
                 <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-fg-dim">
                   “{t.quote}”
                 </blockquote>
@@ -55,6 +64,17 @@ export default async function TestimonialsSection() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="mt-10 text-center">
+          <p className="text-sm text-fg-dim">
+            Worked with me?{" "}
+            <Link
+              href="/feedback"
+              className="font-semibold text-fg underline-offset-4 transition-opacity hover:underline"
+            >
+              Share your feedback →
+            </Link>
+          </p>
+        </Reveal>
       </Container>
     </section>
   );
