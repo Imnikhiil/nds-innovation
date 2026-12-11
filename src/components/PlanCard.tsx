@@ -47,4 +47,4 @@ export default function PlanCard({ plan }: { plan: Plan }) {
       </Button>
     </Card>
   );
-}CaseStudyTabs
+}
