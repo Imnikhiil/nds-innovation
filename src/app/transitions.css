@@ -1,0 +1,50 @@
+/* ---------- Smooth page transitions (template.tsx) ---------- */
+
+/* Browser View Transitions support karta ho to purana CSS fade band — transition wahi sambhalega */
+@supports (view-transition-name: none) {
+  .page-enter {
+    animation: none;
+  }
+}
+
+::view-transition-old(.page-out) {
+  animation: 180ms ease-out both ndsPageFadeOut;
+}
+::view-transition-new(.page-in) {
+  animation:
+    380ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both ndsPageFadeIn,
+    560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both ndsPageSlideIn;
+}
+
+@keyframes ndsPageFadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes ndsPageFadeIn {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes ndsPageSlideIn {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

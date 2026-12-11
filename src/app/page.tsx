@@ -3,6 +3,7 @@ import Button from "@/components/Button";
 import Card from "@/components/Card";
 import CompareSlider from "@/components/CompareSlider";
 import Container from "@/components/Container";
+import CountUp from "@/components/CountUp";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroMockup from "@/components/HeroMockup";
 import Icon from "@/components/Icon";
@@ -74,7 +75,9 @@ export default function Home() {
               <div className="hero-stats hero-anim" style={delay(0.8)}>
                 {STATS.map((s) => (
                   <div key={s.label} className="stat-item">
-                    <strong>{s.value}</strong>
+                    <strong>
+                      <CountUp value={s.value} delay={0.9} />
+                    </strong>
                     <span>{s.label}</span>
                   </div>
                 ))}

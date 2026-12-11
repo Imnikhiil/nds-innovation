@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
+import CountUp from "@/components/CountUp";
 import Container from "@/components/Container";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
@@ -99,7 +100,9 @@ export default function AboutPage() {
                 <dl className="mt-6 grid grid-cols-3 gap-2 border-t border-line pt-5">
                   {STATS.map((s) => (
                     <div key={s.label}>
-                      <dd className="font-display text-xl font-extrabold">{s.value}</dd>
+                      <dd className="font-display text-xl font-extrabold">
+                        <CountUp value={s.value} />
+                      </dd>
                       <dt className="text-[11px] text-fg-faint">{s.label}</dt>
                     </div>
                   ))}

@@ -11,6 +11,7 @@ import ScrollTop from "@/components/ScrollTop";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE } from "@/lib/site";
 import "./globals.css";
+import "./transitions.css";
 
 // Self-hosted by Next automatically — no render-blocking Google Fonts request.
 // Jakarta variable font hai, isliye 9 weights alag download nahi hote.
