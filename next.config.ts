@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Checklist PDF content/downloads/ mein hai (public/ mein nahi) — Vercel function ke saath bundle ho
+  outputFileTracingIncludes: { "/download/checklist": ["./content/downloads/**/*"] },
   turbopack: {
     rules: {
       "*.css": {

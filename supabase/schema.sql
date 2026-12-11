@@ -57,3 +57,16 @@ create index if not exists testimonials_iphash_idx on public.testimonials (ip_ha
 alter table public.testimonials enable row level security;
 drop policy if exists "public can read approved testimonials" on public.testimonials;
 revoke all on public.testimonials from anon, authenticated;
+
+-- ---------- Subscribers (free checklist) ----------
+create table if not exists public.subscribers (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  email       text not null,
+  source      text not null default 'checklist',
+  ip_hash     text
+);
+create unique index if not exists subscribers_email_key on public.subscribers (lower(email));
+create index if not exists subscribers_iphash_idx on public.subscribers (ip_hash, created_at desc);
+alter table public.subscribers enable row level security;
+revoke all on public.subscribers from anon, authenticated;

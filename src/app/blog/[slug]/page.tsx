@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Button from "@/components/Button";
+import ChecklistCta from "@/components/ChecklistCta";
 import Container from "@/components/Container";
 import { getHeadings, mdxComponents } from "@/components/mdx";
 import PostCard from "@/components/PostCard";
@@ -168,7 +169,11 @@ export default async function PostPage({ params }: Props) {
             ))}
           </div>
 
-          <aside className="mt-14 rounded-3xl border border-line-strong bg-card px-6 py-10 text-center shadow-card">
+          <div className="mt-14">
+            <ChecklistCta source={`blog-${slug}`} />
+          </div>
+
+          <aside className="mt-8 rounded-3xl border border-line-strong bg-card px-6 py-10 text-center shadow-card">
             <h2 className="font-display text-2xl font-bold">Need a website for your business?</h2>
             <p className="mx-auto mt-3 max-w-md text-fg-dim">
               {SITE.name} builds fast, modern websites starting from ₹7,999. Let&apos;s talk about

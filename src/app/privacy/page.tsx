@@ -24,7 +24,7 @@ export default function Page() {
 
           <section>
             <h2 className="font-display text-xl font-bold">What we collect</h2>
-            <p className="mt-3 text-fg-dim">When you use the contact form or the price calculator&apos;s save-quote option, we receive and store the details you type in: name, email, phone (optional), service needed, budget, your message and, for quotes, the options you selected. We also store a one-way hashed version of your IP address, only to limit spam. If you choose to message us on WhatsApp instead, that conversation is governed by WhatsApp&apos;s own policy.</p>
+            <p className="mt-3 text-fg-dim">When you use the contact form or the price calculator&apos;s save-quote option, we receive and store the details you type in: name, email, phone (optional), service needed, budget, your message and, for quotes, the options you selected. If you leave feedback, we store your name, role, review and rating (and your email, if you give it, which is never shown publicly). If you request the free checklist, we store your email address and may send occasional web tips. We also store a one-way hashed version of your IP address, only to limit spam. If you choose to message us on WhatsApp instead, that conversation is governed by WhatsApp&apos;s own policy.</p>
           </section>
 
           <section>

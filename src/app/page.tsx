@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
+import ChecklistCta from "@/components/ChecklistCta";
 import CompareSlider from "@/components/CompareSlider";
 import Container from "@/components/Container";
 import CountUp from "@/components/CountUp";
@@ -252,6 +253,15 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* ---------- Free checklist ---------- */}
+      <section id="checklist" className="section-y border-t border-line bg-surface">
+        <Container>
+          <Reveal>
+            <ChecklistCta source="home" />
+          </Reveal>
         </Container>
       </section>
 
