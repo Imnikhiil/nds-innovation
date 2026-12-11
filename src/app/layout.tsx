@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import CardEffects from "@/components/CardEffects";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import JsonLd, { siteSchema } from "@/components/JsonLd";
 import Preloader from "@/components/Preloader";
 import ScrollProgress from "@/components/ScrollProgress";
 import ScrollTop from "@/components/ScrollTop";
@@ -43,14 +45,11 @@ export const metadata: Metadata = {
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
     url: "/",
-    // Phase 5 mein per-page auto OG images aayengi
-    images: [{ url: "/images/og-share.png", width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
-    images: ["/images/og-share.png"],
   },
 };
 
@@ -86,6 +85,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <WhatsAppFloat />
         <ScrollTop />
         <CardEffects />
+        <JsonLd data={siteSchema()} />
+        <Analytics />
       </body>
     </html>
   );

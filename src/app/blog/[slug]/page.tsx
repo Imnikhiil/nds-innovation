@@ -33,10 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       authors: [SITE.founder],
       tags: post.tags,
-      // Phase 5 mein per-post auto OG image aayegi; tab tak cover image
-      images: [{ url: post.image, width: 1200, height: 800, alt: post.imageAlt }],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [post.image] },
+    twitter: { card: "summary_large_image", title: post.title, description: post.description },
   };
 }
 
