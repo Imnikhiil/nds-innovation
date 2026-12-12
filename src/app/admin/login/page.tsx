@@ -1,14 +1,15 @@
-import Container from "@/components/Container";
+import Image from "next/image";
 import AdminLoginForm from "@/components/AdminLoginForm";
 
 export default function AdminLoginPage() {
   return (
-    <section className="section-y">
-      <Container className="max-w-sm">
-        <h1 className="font-display text-3xl font-extrabold">Admin Login</h1>
-        <p className="mt-2 mb-8 text-sm text-fg-dim">Owner access only.</p>
+    <div className="ad-login">
+      <div className="ad-login-card">
+        <Image src="/images/nds-logo-square.png" alt="" width={72} height={72} priority className="ad-login-logo" />
+        <h1>NDS Admin</h1>
+        <p>Owner access only.</p>
         <AdminLoginForm />
-      </Container>
-    </section>
+      </div>
+    </div>
   );
 }

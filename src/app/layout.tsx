@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import JsonLd, { siteSchema } from "@/components/JsonLd";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import Preloader from "@/components/Preloader";
+import { PublicOnly, SiteMain } from "@/components/PublicChrome";
 import ScrollProgress from "@/components/ScrollProgress";
 import ScrollTop from "@/components/ScrollTop";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -70,17 +71,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <Preloader />
-        <ScrollProgress />
-        <Header />
-        <main id="main" className="pt-[var(--header-h)]">
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppFloat />
-        <MobileCtaBar />
-        <ScrollTop />
-        <CardEffects />
+        <PublicOnly>
+          <Preloader />
+          <ScrollProgress />
+          <Header />
+        </PublicOnly>
+        <SiteMain>{children}</SiteMain>
+        <PublicOnly>
+          <Footer />
+          <WhatsAppFloat />
+          <MobileCtaBar />
+          <ScrollTop />
+          <CardEffects />
+        </PublicOnly>
         <JsonLd data={siteSchema()} />
         <Analytics />
       </body>

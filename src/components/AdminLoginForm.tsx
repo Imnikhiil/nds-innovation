@@ -1,43 +1,64 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { login, type LoginState } from "@/app/admin/actions";
-
-const input =
-  "mt-1.5 w-full rounded-xl border border-line-strong bg-base px-4 py-2.5 text-sm text-fg focus:border-white/40 focus:outline-none";
+import { AdIcon } from "@/components/admin/icons";
 
 export default function AdminLoginForm() {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, null);
+  const [show, setShow] = useState(false);
 
   return (
-    <form action={action} className="space-y-4">
-      <div>
-        <label htmlFor="email" className="text-sm font-medium">
-          Email
-        </label>
-        <input id="email" name="email" type="email" autoComplete="username" required className={input} />
-      </div>
-      <div>
-        <label htmlFor="password" className="text-sm font-medium">
-          Password
-        </label>
+    <form action={action} className="ad-form">
+      <label className="ad-label" htmlFor="email">
+        Email
         <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
+          id="email"
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="next"
           required
-          className={input}
+          className="ad-input"
         />
-      </div>
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-base transition-all hover:bg-white disabled:opacity-60"
-      >
-        {pending ? "Logging in…" : "Login"}
+      </label>
+
+      <label className="ad-label" htmlFor="password">
+        Password
+        <span className="ad-pass">
+          <input
+            id="password"
+            name="password"
+            type={show ? "text" : "password"}
+            autoComplete="current-password"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="go"
+            required
+            className="ad-input"
+          />
+          <button
+            type="button"
+            className="ad-pass-toggle"
+            aria-label={show ? "Hide password" : "Show password"}
+            aria-pressed={show}
+            onClick={() => setShow(!show)}
+          >
+            <AdIcon name={show ? "eyeoff" : "eye"} />
+          </button>
+        </span>
+      </label>
+
+      <button type="submit" disabled={pending} className="ad-btn ad-btn-primary ad-btn-block ad-btn-lg">
+        {pending ? <span className="ad-spinner" aria-hidden="true" /> : null}
+        {pending ? "Logging in…" : "Log in"}
       </button>
-      <div role="alert">{state?.error ? <p className="text-sm text-red-400">{state.error}</p> : null}</div>
+      <div role="alert" aria-live="assertive">
+        {state?.error ? <p className="ad-form-error">{state.error}</p> : null}
+      </div>
     </form>
   );
 }
