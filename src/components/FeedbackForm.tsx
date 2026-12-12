@@ -40,6 +40,7 @@ export default function FeedbackForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [hover, setHover] = useState(0);
   const [token, setToken] = useState("");
+  const [resetKey, setResetKey] = useState(0);
   const [serverError, setServerError] = useState("");
   const [done, setDone] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -56,6 +57,11 @@ export default function FeedbackForm() {
     setServerError("");
     if (Object.keys(found).length > 0) return;
 
+    if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !token) {
+      setServerError("The spam check is still loading. Please wait a few seconds and try again.");
+      return;
+    }
+
     const fd = new FormData(ev.currentTarget); // honeypot "website" + rating + consent bhi isme aate hain
     fd.set("turnstile", token);
 
@@ -66,6 +72,8 @@ export default function FeedbackForm() {
         setValues(EMPTY);
       } else {
         setServerError(res.error);
+        setToken("");
+        setResetKey((k) => k + 1); // purana token use ho chuka — naya mangao
       }
     });
   }
@@ -262,7 +270,7 @@ export default function FeedbackForm() {
         {errors.consent ? <p className="mt-1 text-xs text-red-400">{errors.consent}</p> : null}
       </div>
 
-      <TurnstileWidget onToken={setToken} />
+      <TurnstileWidget onToken={setToken} resetSignal={resetKey} />
 
       <button
         type="submit"

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import AdminNav from "@/components/AdminNav";
 import Container from "@/components/Container";
 import { requireOwner } from "@/lib/admin-auth";
+import { SITE } from "@/lib/site";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { addTestimonial, deleteTestimonial, setTestimonialApproved } from "../actions";
 
@@ -122,6 +123,29 @@ export default function AdminTestimonialsPage() {
       <Container className="max-w-3xl">
         <h1 className="mb-6 font-display text-3xl font-extrabold">Admin</h1>
         <AdminNav current="testimonials" />
+
+        <div className="mb-8 rounded-[var(--radius-card)] border border-line bg-card p-5">
+          <h2 className="font-display text-lg font-bold">Feedback link for clients</h2>
+          <p className="mt-1 text-xs text-fg-faint">
+            Send this link to a client after the project. Their review arrives here as pending.
+          </p>
+          <input
+            readOnly
+            value={`${SITE.url}/feedback`}
+            aria-label="Feedback link"
+            className="mt-3 w-full rounded-lg border border-line-strong bg-base px-3 py-2 text-sm text-fg-dim focus:outline-none"
+          />
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(
+              `Hi! Thank you for working with me. If you have a minute, I would love your feedback: ${SITE.url}/feedback`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block text-sm font-semibold underline underline-offset-4 hover:opacity-70"
+          >
+            Share on WhatsApp →
+          </a>
+        </div>
 
         <form
           action={addTestimonial}

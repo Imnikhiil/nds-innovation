@@ -10,6 +10,7 @@ const POINTS = ["46 checks across 7 stages", "Design, speed, SEO and security", 
 export default function ChecklistCta({ source = "home", id }: { source?: string; id?: string }) {
   const [email, setEmail] = useState("");
   const [token, setToken] = useState("");
+  const [resetKey, setResetKey] = useState(0);
   const [error, setError] = useState("");
   const [link, setLink] = useState("");
   const [pending, startTransition] = useTransition();
@@ -19,6 +20,11 @@ export default function ChecklistCta({ source = "home", id }: { source?: string;
     setError("");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError("Please enter a valid email address.");
+      return;
+    }
+    // Spam check (Turnstile) abhi pura nahi hua to server ko call mat bhejo.
+    if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !token) {
+      setError("The spam check is still loading. Please wait a few seconds and try again.");
       return;
     }
     const fd = new FormData(ev.currentTarget); // honeypot "website" bhi isme aata hai
@@ -32,6 +38,8 @@ export default function ChecklistCta({ source = "home", id }: { source?: string;
         setEmail("");
       } else {
         setError(res.error);
+        setToken("");
+        setResetKey((k) => k + 1); // purana token use ho chuka — naya mangao
       }
     });
   }
@@ -107,7 +115,7 @@ export default function ChecklistCta({ source = "home", id }: { source?: string;
             />
           </div>
 
-          <TurnstileWidget onToken={setToken} />
+          <TurnstileWidget onToken={setToken} resetSignal={resetKey} />
 
           <button
             type="submit"

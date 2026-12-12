@@ -15,6 +15,7 @@ type TurnstileApi = {
     },
   ) => string;
   remove: (id: string) => void;
+  reset: (id: string) => void;
 };
 
 declare global {
@@ -24,8 +25,17 @@ declare global {
 }
 
 // Cloudflare Turnstile (explicit render, React-safe). Site key na ho to kuch render nahi hota.
-export default function TurnstileWidget({ onToken }: { onToken: (token: string) => void }) {
+// resetSignal: parent ise badhata hai (har server response ke baad) to naya token mangta hai —
+// Turnstile token ek hi baar chalta hai, isliye dobara submit karne se pehle reset zaroori hai.
+export default function TurnstileWidget({
+  onToken,
+  resetSignal = 0,
+}: {
+  onToken: (token: string) => void;
+  resetSignal?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
+  const idRef = useRef<string | null>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   useEffect(() => {
@@ -42,6 +52,7 @@ export default function TurnstileWidget({ onToken }: { onToken: (token: string) 
         "expired-callback": () => onToken(""),
         "error-callback": () => onToken(""),
       });
+      idRef.current = widgetId;
       return true;
     };
 
@@ -55,8 +66,13 @@ export default function TurnstileWidget({ onToken }: { onToken: (token: string) 
     return () => {
       if (timer) clearInterval(timer);
       if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
+      idRef.current = null;
     };
   }, [siteKey, onToken]);
+
+  useEffect(() => {
+    if (resetSignal > 0 && idRef.current && window.turnstile) window.turnstile.reset(idRef.current);
+  }, [resetSignal]);
 
   if (!siteKey) return null;
 

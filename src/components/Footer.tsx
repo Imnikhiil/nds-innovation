@@ -89,6 +89,11 @@ export default async function Footer() {
                 </a>
               </li>
               <li className="text-fg-faint">Delhi, India</li>
+              <li>
+                <Link href="/feedback" className="text-fg-dim transition-colors hover:text-fg">
+                  Share your feedback →
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

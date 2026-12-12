@@ -26,7 +26,24 @@ export default async function TestimonialsSection() {
   }));
   const reviews = [...staticOnes, ...fromDb].slice(0, 6);
 
-  if (reviews.length === 0) return null;
+  // Abhi koi review nahi: poora section chhupa rehta hai, par feedback ka link phir bhi dikhta hai.
+  if (reviews.length === 0) {
+    return (
+      <section className="border-t border-line bg-surface py-10">
+        <Container>
+          <p className="text-center text-sm text-fg-dim">
+            Worked with me?{" "}
+            <Link
+              href="/feedback"
+              className="font-semibold text-fg underline-offset-4 transition-opacity hover:underline"
+            >
+              Share your feedback →
+            </Link>
+          </p>
+        </Container>
+      </section>
+    );
+  }
 
   return (
     <section className="section-y border-t border-line bg-surface">
