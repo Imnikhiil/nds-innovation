@@ -22,9 +22,9 @@ export default async function Footer() {
               <Image
                 src="/images/nds-logo.png"
                 alt=""
-                width={36}
+                width={55}
                 height={36}
-                className="h-9 w-9 rounded-lg"
+                className="h-9 w-auto"
               />
               <span className="font-display text-[1rem] font-bold">{SITE.name}</span>
             </Link>

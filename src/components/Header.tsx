@@ -55,10 +55,10 @@ export default function Header() {
           <Image
             src="/images/nds-logo.png"
             alt=""
-            width={40}
+            width={61}
             height={40}
             priority
-            className="h-10 w-10 rounded-lg"
+            className="h-10 w-auto"
           />
           <span className="font-display text-[1rem] font-bold tracking-tight">{SITE.name}</span>
         </Link>

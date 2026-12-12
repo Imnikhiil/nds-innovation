@@ -67,7 +67,7 @@ export default function Preloader() {
         <Image
           src="/images/nds-logo.png"
           alt=""
-          width={120}
+          width={182}
           height={120}
           priority
           className="preloader-logo-img"

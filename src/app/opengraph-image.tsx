@@ -32,7 +32,7 @@ export default async function Image() {
       >
         <div style={{ display: "flex", alignItems: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} width={72} height={72} alt="" style={{ borderRadius: 16 }} />
+          <img src={logoSrc} width={109} height={72} alt="" />
           <div style={{ marginLeft: 20, fontSize: 36, fontWeight: 700 }}>{SITE.name}</div>
         </div>
 

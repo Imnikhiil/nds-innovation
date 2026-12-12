@@ -3,7 +3,7 @@ import type { Project } from "@/lib/content";
 
 // Project -> logo (public/images/...). Naya project add karo to yaha ek line add karna.
 const IMAGES: Record<string, string> = {
-  "nds-innovation": "/images/nds-logo.png",
+  "nds-innovation": "/images/nds-logo-square.png",
   "dseu-portal": "/images/projects/dseu-portal.webp",
   "rc-innovation-club": "/images/projects/rc-club.webp",
   "apex-insights": "/images/projects/apex-insights.webp",

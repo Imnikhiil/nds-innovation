@@ -66,7 +66,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logoSrc} width={56} height={56} alt="" style={{ borderRadius: 12 }} />
+            <img src={logoSrc} width={85} height={56} alt="" />
             <div style={{ marginLeft: 16, fontSize: 28, fontWeight: 700 }}>{SITE.name}</div>
           </div>
           <div style={{ fontSize: 24, color: "#5aa2ff", fontWeight: 700 }}>

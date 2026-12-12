@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 // Browser mockup carousel + 4 floating badges (desktop par float, mobile/tablet par grid).
 // Images: public/images/nds-logo.png aur public/images/projects/*.webp
 const SLIDES = [
-  { src: "/images/nds-logo.png", alt: "NDS Innovation", url: "ndsinnovation.com" },
+  { src: "/images/nds-logo-square.png", alt: "NDS Innovation", url: "ndsinnovation.com" },
   { src: "/images/projects/dseu-portal.webp", alt: "DSEU Portal", url: "dseu-rajokri-campus-portal.onrender.com" },
   { src: "/images/projects/rc-club.webp", alt: "RC Innovation Club", url: "rc-innovation-club.onrender.com" },
   { src: "/images/projects/apex-insights.webp", alt: "Apex Insights", url: "myapexinsights.com" },
