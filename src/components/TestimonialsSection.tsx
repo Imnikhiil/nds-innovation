@@ -57,7 +57,7 @@ export default async function TestimonialsSection() {
           }
           subtitle="Feedback from the clients I've built for."
         />
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="snap-row grid gap-4 lg:grid-cols-3">
           {reviews.map((t, i) => (
             <Reveal key={`${t.name}-${i}`} delay={i * 0.08} className="h-full">
               <Card className="flex flex-col">

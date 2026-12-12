@@ -101,7 +101,7 @@ export default function Home() {
             label="The Difference"
             title={
               <>
-                Template Site vs <span className="gradient-text">NDS-Built</span>
+                Template Site vs <span className="gradient-text whitespace-nowrap">NDS-Built</span>
               </>
             }
             subtitle="Drag the slider — see what changes when you hire a real developer instead of a generic template."
@@ -124,7 +124,7 @@ export default function Home() {
             }
             subtitle="Websites, apps, and campus tools — priced clearly, built by one person."
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="snap-row grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 0.07} className="h-full">
                 <Card>
@@ -169,7 +169,7 @@ export default function Home() {
             }
             subtitle="Solo developer — you get me, not a sales team or junior dev."
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="snap-row grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => (
               <Reveal key={w.title} delay={i * 0.07} className="h-full">
                 <Card tilt>
@@ -216,7 +216,7 @@ export default function Home() {
           <Reveal>
             <WorkMarquee projects={liveProjects} />
           </Reveal>
-          <Reveal className="mt-10 flex flex-wrap justify-center gap-3">
+          <Reveal className="stack-sm mt-8 flex flex-wrap justify-center gap-3 sm:mt-10">
             <Button href="/portfolio">View All Work →</Button>
             <Button href="/case-studies" variant="outline">
               Read Case Studies →
@@ -240,7 +240,7 @@ export default function Home() {
             }
             subtitle="Fixed packages, clear revision rounds, support after launch."
           />
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="snap-row grid gap-4 md:grid-cols-3">
             {COMMITMENTS.map((c, i) => (
               <Reveal key={c.step} delay={i * 0.08} className="h-full">
                 <Card tilt>
@@ -277,7 +277,7 @@ export default function Home() {
                 Business from {PRICING_HINT.business} · Students from {PRICING_HINT.student} —
                 message me, we&apos;ll figure out scope.
               </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <div className="stack-sm mt-8 flex flex-wrap justify-center gap-3">
                 <Button href={waLink()}>Book on WhatsApp →</Button>
                 <Button href="/pricing" variant="outline">
                   View All Packages →

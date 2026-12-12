@@ -12,14 +12,14 @@ export default function SectionHeader({ label, title, subtitle, align = "center"
   const alignCls = align === "center" ? "mx-auto text-center" : "text-left";
 
   return (
-    <Reveal className={`mb-12 max-w-2xl ${alignCls}`}>
+    <Reveal className={`mb-8 max-w-2xl sm:mb-12 ${alignCls}`}>
       <span className="text-xs font-semibold uppercase tracking-widest text-fg-faint">
         {label}
       </span>
-      <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+      <h2 className="mt-3 text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
         {title}
       </h2>
-      {subtitle ? <p className="mt-4 text-fg-dim">{subtitle}</p> : null}
+      {subtitle ? <p className="mt-3 text-[0.95rem] text-fg-dim sm:mt-4 sm:text-base">{subtitle}</p> : null}
     </Reveal>
   );
 }

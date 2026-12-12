@@ -1444,3 +1444,229 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .bad-popup { animation: none; }
 }
+/* =====================================================================
+   MOBILE POLISH — phone-first feel (sirf chhoti screens / touch par asar)
+   ===================================================================== */
+
+/* Touch: 300ms delay nahi, grey tap-flash nahi */
+a, button, [role="button"], input, select, textarea, label, summary {
+  touch-action: manipulation;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS Safari: 16px se chhote input par page zoom ho jaata hai — roko */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Hero: iOS address-bar wali 100vh problem (svh = asli visible height) */
+@supports (height: 100svh) {
+  @media (min-width: 769px) {
+    .hero,
+    .hero-inner {
+      min-height: calc(100svh - var(--header-h));
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hero: heading balanced, buttons bade aur full-width (angutha-friendly) */
+  .hero-line:first-child {
+    text-wrap: balance;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .hero-actions > a:not(.btn-fx) {
+    align-self: center;
+    padding: 10px 8px;
+  }
+  .hero-actions > .btn-fx {
+    min-height: 50px;
+    font-size: 0.95rem;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 16px 0;
+    border-block: 1px solid var(--line);
+    text-align: center;
+  }
+  .hero-stats .stat-item + .stat-item {
+    border-left: 1px solid var(--line);
+  }
+  .hero-stats .stat-item span {
+    font-size: 0.75rem;
+  }
+  /* Bhaari blur wale orbs phone par jhatke/battery kharch karte hain */
+  .hero-orb {
+    filter: blur(60px);
+    opacity: 0.18;
+  }
+
+  /* Saare buttons: kam se kam 44px tap area */
+  .btn-fx {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Swipeable card rows (Services, Why me, Reviews, Commitment) ----------
+   Phone par 6 lambe cards ek ke neeche ek = bahut scroll. Ab side-swipe, agla card thoda jhalakta hai. */
+@media (max-width: 639px) {
+  .snap-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: -16px;
+    padding: 4px 16px 14px;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .snap-row::-webkit-scrollbar {
+    display: none;
+  }
+  .snap-row > * {
+    flex: 0 0 82%;
+    max-width: 330px;
+    scroll-snap-align: start;
+    /* Reveal animation yaha band: side mein aane wale cards khaali na dikhen */
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .snap-row > *:last-child {
+    margin-right: 2px;
+  }
+  .card-fx {
+    padding: 1.25rem;
+  }
+}
+
+/* ---------- Work cards: auto-marquee ki jagah haath se swipe (phone) ---------- */
+@media (max-width: 600px) {
+  .work-marquee {
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding: 8px 16px 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .work-marquee::-webkit-scrollbar {
+    display: none;
+  }
+  .work-marquee-track {
+    animation: none;
+  }
+  .work-card {
+    flex-basis: min(78vw, 300px);
+    width: min(78vw, 300px);
+    scroll-snap-align: start;
+  }
+  .work-card[aria-hidden="true"] {
+    display: none; /* loop ki duplicate copy */
+  }
+}
+
+/* ---------- Before/After slider: phone par labels aur handle theek ---------- */
+.compare-range {
+  touch-action: pan-y; /* upar-neeche scroll chalta rahe, sirf left-right drag slider hilaye */
+}
+@media (max-width: 600px) {
+  .compare-slider {
+    height: 380px;
+  }
+  .compare-label {
+    top: 10px;
+    padding: 4px 9px;
+    font-size: 0.6rem;
+  }
+  .compare-browser {
+    margin-top: 46px; /* labels URL bar ke upar na aayen */
+  }
+  .compare-handle::after {
+    padding: 11px 6px;
+    font-size: 0.65rem;
+  }
+}
+
+/* ---------- Floating buttons: ek seedh mein, content kam dhakein ---------- */
+@media (max-width: 480px) {
+  .scroll-top {
+    right: 26px;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Chhote phone par button groups: ek ke neeche ek, full-width */
+@media (max-width: 480px) {
+  .stack-sm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stack-sm > .btn-fx,
+  .stack-sm .btn-fx {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+/* Process: phone par compact vertical timeline (number left, text right) */
+@media (max-width: 640px) {
+  .process-timeline {
+    gap: 0;
+  }
+  .process-timeline::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 36px;
+    bottom: 36px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .process-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 16px;
+    align-items: start;
+    max-width: none;
+    margin: 0;
+    padding: 12px 0;
+    text-align: left;
+  }
+  .process-number {
+    grid-row: 1 / span 2;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .process-step h3 {
+    grid-column: 2;
+    align-self: end;
+    padding-top: 2px;
+  }
+  .process-step p {
+    grid-column: 2;
+    margin-top: 2px;
+  }
+}

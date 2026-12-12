@@ -15,8 +15,8 @@ export default async function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface">
-      <Container className="py-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+      <Container className="pb-28 pt-12 sm:pb-12">
+        <div className="grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Image
@@ -56,10 +56,10 @@ export default async function Footer() {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-faint">
               Quick Links
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:block sm:space-y-2.5">
               {NAV.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-fg-dim transition-colors hover:text-fg">
+                  <Link href={item.href} className="inline-block py-1.5 text-fg-dim transition-colors hover:text-fg sm:py-0">
                     {item.label}
                   </Link>
                 </li>

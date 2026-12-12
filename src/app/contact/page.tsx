@@ -107,7 +107,7 @@ export default function ContactPage() {
               </Card>
             </Reveal>
 
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="order-first lg:order-none">
               <Card>
                 <h2 className="font-display text-xl font-bold">Send Me a Message</h2>
                 <div className="mt-6">

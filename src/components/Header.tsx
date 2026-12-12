@@ -110,7 +110,7 @@ export default function Header() {
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`absolute inset-x-0 top-full border-b border-line bg-base/95 backdrop-blur-xl transition-all duration-300 ease-smooth lg:hidden ${
+        className={`absolute inset-x-0 top-full max-h-[calc(100svh-var(--header-h))] overflow-y-auto overscroll-contain border-b border-line bg-base/95 backdrop-blur-xl transition-all duration-300 ease-smooth lg:hidden ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
