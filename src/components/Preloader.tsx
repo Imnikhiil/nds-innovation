@@ -18,8 +18,9 @@ export default function Preloader() {
     // (flash na ho), yahan bas DOM se hata dete hain.
     try {
       if (sessionStorage.getItem(SEEN_KEY)) {
-        setGone(true);
-        return;
+        // setState effect ke andar seedha nahi — next tick mein (lint: set-state-in-effect)
+        const t = setTimeout(() => setGone(true), 0);
+        return () => clearTimeout(t);
       }
     } catch {
       /* private mode: dikha do */

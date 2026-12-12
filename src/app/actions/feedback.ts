@@ -1,9 +1,9 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { sendFeedbackEmail } from "@/lib/email";
+import { hashIp } from "@/lib/ip-hash";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -48,12 +48,11 @@ export async function submitFeedback(fd: FormData): Promise<FeedbackResult> {
   const db = getAdminClient();
   if (!db) return { ok: false, error: "The form is still being set up. Please send your feedback on WhatsApp." };
 
-  const ipHash = ip
-    ? createHash("sha256")
-        .update(ip + (process.env.LEAD_HASH_SALT || "nds-innovation"))
-        .digest("hex")
-        .slice(0, 32)
-    : null;
+  const ipHash = ip ? hashIp(ip) : null;
+  if (ip && !ipHash) {
+    console.error("LEAD_HASH_SALT missing or too short — form blocked");
+    return { ok: false, error: "The form is still being set up. Please send your feedback on WhatsApp." };
+  }
 
   if (ipHash) {
     const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();

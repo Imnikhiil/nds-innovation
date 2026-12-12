@@ -49,7 +49,8 @@ for (const p of PAGES) {
   if (status !== 200) problems.push(`status ${status}`);
   if (!title) problems.push("title nahi");
   if (/localhost:\d+/.test(body) && !base.includes("localhost")) problems.push("localhost link mila (NEXT_PUBLIC_SITE_URL galat/missing?)");
-  problems.length ? bad(`${p} — ${problems.join(", ")}`) : ok(`${p} — "${title}"`);
+  if (problems.length) bad(`${p} — ${problems.join(", ")}`);
+  else ok(`${p} — "${title}"`);
   if (p === "/") { homeHtml = body; homeHeaders = r.headers; }
 }
 

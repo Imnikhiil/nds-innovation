@@ -41,7 +41,7 @@ async function Leads() {
   await connection();
   await requireOwner();
   const db = getAdminClient();
-  if (!db) return <p className="text-fg-dim">SUPABASE_SERVICE_ROLE_KEY </p>;
+  if (!db) return <p className="text-fg-dim">SUPABASE_SERVICE_ROLE_KEY is not set.</p>;
 
   const { data, error } = await db
     .from("leads")
@@ -51,7 +51,7 @@ async function Leads() {
   if (error) return <p className="text-red-400">Failed to load: {error.message}</p>;
 
   const leads = (data ?? []) as Lead[];
-  if (leads.length === 0) return <p className="text-fg-dim">yet</p>;
+  if (leads.length === 0) return <p className="text-fg-dim">No leads yet.</p>;
 
   return (
     <>

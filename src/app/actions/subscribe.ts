@@ -1,8 +1,8 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { makeDownloadToken } from "@/lib/download-token";
+import { hashIp } from "@/lib/ip-hash";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -34,12 +34,11 @@ export async function subscribeForChecklist(fd: FormData): Promise<SubscribeResu
   const db = getAdminClient();
   if (!db) return { ok: false, error: "This is still being set up. Please message me on WhatsApp for the checklist." };
 
-  const ipHash = ip
-    ? createHash("sha256")
-        .update(ip + (process.env.LEAD_HASH_SALT || "nds-innovation"))
-        .digest("hex")
-        .slice(0, 32)
-    : null;
+  const ipHash = ip ? hashIp(ip) : null;
+  if (ip && !ipHash) {
+    console.error("LEAD_HASH_SALT missing or too short — form blocked");
+    return { ok: false, error: "This is still being set up. Please message me on WhatsApp for the checklist." };
+  }
 
   if (ipHash) {
     const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();

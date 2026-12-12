@@ -1,31 +1,28 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { revalidatePath, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { requireOwner } from "@/lib/admin-auth";
 import { sendSecurityAlert } from "@/lib/email";
+import { hashIp } from "@/lib/ip-hash";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServer } from "@/lib/supabase/server";
 
 export type LoginState = { error: string } | null;
 
 // ---- Login brute-force protection ----
-// Ek source (IP-hash) se 15 min mein 5 galat attempts => 15 min ke liye lock (+ email alert).
-// Poori site par 15 min mein 30 galat attempts => sabke liye pause (distributed guessing roko).
+// Ek source (IP-hash) se 15 min mein 5 galat attempts => us source ko 15 min ke liye lock (+ email alert).
+// Poori site ka global lock hata diya: wo attacker ko owner ko bhi bahar karne deta tha (lockout DoS).
+// Distributed guessing ko Supabase Auth ki apni rate limit aur lamba password rokta hai.
 const LOCK_MINUTES = 15;
 const MAX_FAILS_PER_SOURCE = 5;
-const MAX_FAILS_GLOBAL = 30;
 
-async function sourceHash(): Promise<string> {
+async function sourceHash(): Promise<string | null> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
-  return createHash("sha256")
-    .update(ip + (process.env.LEAD_HASH_SALT || "nds-innovation"))
-    .digest("hex")
-    .slice(0, 32);
+  return hashIp(ip);
 }
 
 export async function login(_prev: LoginState, fd: FormData): Promise<LoginState> {
@@ -39,14 +36,16 @@ export async function login(_prev: LoginState, fd: FormData): Promise<LoginState
 
   const db = getAdminClient();
   const src = await sourceHash();
+  if (!src) return { error: "Admin setup incomplete (LEAD_HASH_SALT missing or too short)." };
   const since = new Date(Date.now() - LOCK_MINUTES * 60 * 1000).toISOString();
 
   if (db) {
-    const [mine, all] = await Promise.all([
-      db.from("auth_attempts").select("id", { count: "exact", head: true }).eq("ip_hash", src).gte("created_at", since),
-      db.from("auth_attempts").select("id", { count: "exact", head: true }).gte("created_at", since),
-    ]);
-    if ((mine.count ?? 0) >= MAX_FAILS_PER_SOURCE || (all.count ?? 0) >= MAX_FAILS_GLOBAL) {
+    const mine = await db
+      .from("auth_attempts")
+      .select("id", { count: "exact", head: true })
+      .eq("ip_hash", src)
+      .gte("created_at", since);
+    if ((mine.count ?? 0) >= MAX_FAILS_PER_SOURCE) {
       return { error: `Too many failed attempts. Please wait ${LOCK_MINUTES} minutes and try again.` };
     }
   }
@@ -66,7 +65,7 @@ export async function login(_prev: LoginState, fd: FormData): Promise<LoginState
         .gte("created_at", since);
       if (count === MAX_FAILS_PER_SOURCE) after(() => sendSecurityAlert(MAX_FAILS_PER_SOURCE));
     }
-    return { error: "Invalid email ya password." };
+    return { error: "Invalid email or password." };
   }
 
   if (db) await db.from("auth_attempts").delete().eq("ip_hash", src);
