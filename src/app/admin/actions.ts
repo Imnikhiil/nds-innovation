@@ -1,12 +1,32 @@
 "use server";
 
+import { createHash } from "node:crypto";
 import { revalidatePath, updateTag } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { requireOwner } from "@/lib/admin-auth";
+import { sendSecurityAlert } from "@/lib/email";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServer } from "@/lib/supabase/server";
 
 export type LoginState = { error: string } | null;
+
+// ---- Login brute-force protection ----
+// Ek source (IP-hash) se 15 min mein 5 galat attempts => 15 min ke liye lock (+ email alert).
+// Poori site par 15 min mein 30 galat attempts => sabke liye pause (distributed guessing roko).
+const LOCK_MINUTES = 15;
+const MAX_FAILS_PER_SOURCE = 5;
+const MAX_FAILS_GLOBAL = 30;
+
+async function sourceHash(): Promise<string> {
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  return createHash("sha256")
+    .update(ip + (process.env.LEAD_HASH_SALT || "nds-innovation"))
+    .digest("hex")
+    .slice(0, 32);
+}
 
 export async function login(_prev: LoginState, fd: FormData): Promise<LoginState> {
   const email = String(fd.get("email") ?? "").trim();
@@ -16,12 +36,40 @@ export async function login(_prev: LoginState, fd: FormData): Promise<LoginState
   const supabase = await getSupabaseServer();
   if (!supabase || !adminEmail) return { error: "Admin setup incomplete (check your environment variables)." };
   if (!email || !password) return { error: "Enter both email and password." };
-  // Sirf owner email ko login try karne do
-  if (email.toLowerCase() !== adminEmail) return { error: "Invalid email ya password." };
 
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: "Invalid email ya password." };
+  const db = getAdminClient();
+  const src = await sourceHash();
+  const since = new Date(Date.now() - LOCK_MINUTES * 60 * 1000).toISOString();
 
+  if (db) {
+    const [mine, all] = await Promise.all([
+      db.from("auth_attempts").select("id", { count: "exact", head: true }).eq("ip_hash", src).gte("created_at", since),
+      db.from("auth_attempts").select("id", { count: "exact", head: true }).gte("created_at", since),
+    ]);
+    if ((mine.count ?? 0) >= MAX_FAILS_PER_SOURCE || (all.count ?? 0) >= MAX_FAILS_GLOBAL) {
+      return { error: `Too many failed attempts. Please wait ${LOCK_MINUTES} minutes and try again.` };
+    }
+  }
+
+  // Sirf owner email ko login try karne do (galat email bhi attempt ginta hai)
+  const ok = email.toLowerCase() === adminEmail && !(await supabase.auth.signInWithPassword({ email, password })).error;
+
+  if (!ok) {
+    if (db) {
+      await db.from("auth_attempts").insert({ ip_hash: src });
+      // purani entries saaf
+      await db.from("auth_attempts").delete().lt("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+      const { count } = await db
+        .from("auth_attempts")
+        .select("id", { count: "exact", head: true })
+        .eq("ip_hash", src)
+        .gte("created_at", since);
+      if (count === MAX_FAILS_PER_SOURCE) after(() => sendSecurityAlert(MAX_FAILS_PER_SOURCE));
+    }
+    return { error: "Invalid email ya password." };
+  }
+
+  if (db) await db.from("auth_attempts").delete().eq("ip_hash", src);
   redirect("/admin");
 }
 

@@ -72,6 +72,31 @@ In Chrome: F12 → Ctrl+Shift+M → set width to 1440 for laptop, or iPhone 12 P
 Contact form, quote, feedback and checklist all use Cloudflare Turnstile + a hidden honeypot + an IP-hash rate limit
 (leads: 5/hour, feedback: 3/hour, checklist: 5/hour). In production, forms are **blocked** if the Turnstile secret is empty.
 
+## Security
+
+**Built into the code**
+
+- Security headers on every page: CSP (allows only this site, Cloudflare Turnstile and Vercel Analytics), HSTS, `X-Frame-Options: DENY` + `frame-ancestors 'none'` (no clickjacking), `nosniff`, COOP, strict Referrer-Policy, locked-down Permissions-Policy.
+  If something ever breaks because of the CSP, set `CSP_REPORT_ONLY=1` in Vercel env and redeploy: the browser console will only warn, nothing gets blocked. Remove it once fixed.
+- Admin (`/admin/*`): the proxy redirects anyone who is not the owner to the login page, and every admin page and action also calls `requireOwner()`. Session cookies are `HttpOnly`, `Secure`, `SameSite=Lax`.
+- Admin login brute-force protection: 5 wrong attempts from one source in 15 minutes = locked for 15 minutes plus an email alert; 30 wrong attempts site-wide = everyone paused for 15 minutes. Table: `auth_attempts`.
+- Every public form: Cloudflare Turnstile + honeypot + per-IP rate limit + server-side validation and length limits. Emails are HTML-escaped and subjects are single-line.
+- Database: Row Level Security is ON for every table, and `anon` / `authenticated` have **no** grants. Only the server (service-role key) can read or write. The browser never talks to Supabase.
+- Free checklist PDF is not in `public/`; it is served only with a signed 24-hour link. In production the link is **not issued** unless `LEAD_HASH_SALT` is set (16+ characters).
+- `/.well-known/security.txt` tells researchers how to report a problem. Dependabot (`.github/dependabot.yml`) opens weekly update PRs. Run `npm audit` now and then.
+
+**Account settings (not in code — do these once)**
+
+- [ ] Turn on 2-step verification: GitHub, Vercel, Supabase, Cloudflare, Resend, Google (the Gmail used everywhere), and your domain registrar once you buy one.
+- [ ] Supabase → Authentication → Providers → Email: **turn OFF "Allow new users to sign up"**. Only your admin user should exist.
+- [ ] Admin password: long (16+ characters), unique, from a password manager.
+- [ ] GitHub repo: private (or at least no secrets in it); Settings → Code security: enable secret scanning and Dependabot alerts; protect the `main` branch.
+- [ ] Vercel: Settings → Environment Variables → mark `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, `LEAD_HASH_SALT`, `RESEND_API_KEY` as **Sensitive**. Settings → Deployment Protection: on for preview deployments.
+- [ ] Vercel → Firewall: turn on Bot Protection; add a rate-limit rule for `/admin/login` if your plan allows. Keep "Attack Challenge Mode" in mind for emergencies.
+- [ ] Resend: use an API key with "Sending access" only (not full access).
+- [ ] If a secret key was ever pasted in a chat, screenshot or committed to Git: rotate it now (Supabase, Turnstile, Resend, `LEAD_HASH_SALT`).
+- [ ] Back up: Supabase → Database → Backups (or export leads/subscribers monthly). Code is already backed up in Git.
+
 ## Domain launch checklist
 
 - [ ] Add the domain in Vercel and update `NEXT_PUBLIC_SITE_URL`; set up the www ↔ non-www redirect
@@ -80,7 +105,9 @@ Contact form, quote, feedback and checklist all use Cloudflare Turnstile + a hid
 - [ ] Verify the domain in Resend; update `RESEND_FROM` and the email in `src/lib/site.ts`
 - [ ] Vercel → Analytics → Enable
 - [ ] Verify the domain in Google Search Console and submit `/sitemap.xml`
-- [ ] Set `LEAD_HASH_SALT` in Vercel env (long and random)
+- [ ] Set `LEAD_HASH_SALT` in Vercel env (long and random, 32+ characters)
+- [ ] Run `supabase/step9-security.sql` (or the full `schema.sql`) in Supabase
+- [ ] Check the browser console on the live site for CSP warnings (Home, Contact with the Turnstile widget, Portfolio preview)
 - [ ] Run `supabase/schema.sql` in Supabase (leads, testimonials with rating/email columns, subscribers)
 - [ ] Send a test review on `/feedback` → it shows in `/admin/testimonials` → approve it and check the home page
 - [ ] Enter an email in the home-page checklist form → PDF downloads → email shows in `/admin/subscribers` (test on Vercel too: the PDF must be bundled with the function)

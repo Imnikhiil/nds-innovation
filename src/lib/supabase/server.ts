@@ -13,7 +13,14 @@ export async function getSupabaseServer() {
       getAll: () => store.getAll(),
       setAll(list) {
         try {
-          list.forEach(({ name, value, options }) => store.set(name, value, options));
+          list.forEach(({ name, value, options }) =>
+            store.set(name, value, {
+              ...options,
+              httpOnly: true, // JS (XSS) session cookie padh na sake
+              sameSite: "lax",
+              secure: process.env.NODE_ENV === "production",
+            }),
+          );
         } catch {
           // Server Component se cookie set nahi ho sakti — proxy.ts refresh sambhalta hai.
         }

@@ -1,0 +1,8 @@
+# Weekly: npm dependencies ke security/version updates ke liye automatic pull requests
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

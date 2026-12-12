@@ -58,5 +58,10 @@ export async function subscribeForChecklist(fd: FormData): Promise<SubscribeResu
     return { ok: false, error: "Could not save your email. Please try again or message me on WhatsApp." };
   }
 
-  return { ok: true, token: makeDownloadToken() };
+  try {
+    return { ok: true, token: makeDownloadToken() };
+  } catch (e) {
+    console.error("download token failed", e);
+    return { ok: false, error: "The download is temporarily unavailable. Please message me on WhatsApp." };
+  }
 }

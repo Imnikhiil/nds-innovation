@@ -1,5 +1,8 @@
 import { SITE } from "@/lib/site";
 
+// Subject mein newline na ho (header injection se bachao)
+const oneLine = (t: string) => t.replace(/[\r\n]+/g, " ").slice(0, 200);
+
 // Resend REST API (SDK ki zaroorat nahi). Email fail ho to lead phir bhi DB mein save rehti hai.
 type LeadEmail = {
   name: string;
@@ -46,7 +49,7 @@ export async function sendLeadEmail(lead: LeadEmail): Promise<void> {
         from,
         to: [to],
         reply_to: lead.email ?? undefined,
-        subject: `New lead: ${lead.name} — ${lead.service ?? lead.source}`,
+        subject: oneLine(`New lead: ${lead.name} — ${lead.service ?? lead.source}`),
         html,
       }),
     });
@@ -99,11 +102,36 @@ export async function sendFeedbackEmail(f: FeedbackEmail): Promise<void> {
         from,
         to: [to],
         reply_to: f.email || undefined,
-        subject: `New feedback (${f.rating}★): ${f.name}`,
+        subject: oneLine(`New feedback (${f.rating}★): ${f.name}`),
         html,
       }),
     });
   } catch (e) {
     console.error("Resend feedback email failed", e);
+  }
+}
+
+// Admin login par baar-baar galat attempts hone par alert.
+export async function sendSecurityAlert(attempts: number): Promise<void> {
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.LEADS_TO_EMAIL;
+  if (!key || !to) return;
+
+  const from = process.env.RESEND_FROM || "NDS Innovation <onboarding@resend.dev>";
+  const when = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+  const html = `<div style="font-family:system-ui,sans-serif;font-size:14px;line-height:1.6">
+<h2 style="margin:0 0 8px">Security alert: repeated failed admin logins</h2>
+<p>${attempts} failed login attempts on <b>${SITE.url}/admin/login</b> from one source (${when} IST). That source is now locked out for 15 minutes.</p>
+<p>If this was not you, nothing more is needed right now, but make sure your admin password is long and unique.</p>
+</div>`;
+
+  try {
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [to], subject: "Security alert: failed admin logins", html }),
+    });
+  } catch (e) {
+    console.error("Resend security alert failed", e);
   }
 }

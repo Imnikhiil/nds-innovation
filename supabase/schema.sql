@@ -27,6 +27,7 @@ create index if not exists leads_iphash_idx   on public.leads (ip_hash, created_
 -- RLS ON + koi policy nahi = anon/logged-in users leads ko na padh sakte, na likh sakte.
 -- Site server pe service-role key se likhti/padhti hai (wo RLS bypass karti hai).
 alter table public.leads enable row level security;
+revoke all on public.leads from anon, authenticated;
 
 -- ---------- Testimonials ----------
 create table if not exists public.testimonials (
@@ -70,3 +71,13 @@ create unique index if not exists subscribers_email_key on public.subscribers (l
 create index if not exists subscribers_iphash_idx on public.subscribers (ip_hash, created_at desc);
 alter table public.subscribers enable row level security;
 revoke all on public.subscribers from anon, authenticated;
+
+-- ---------- Admin login attempts (brute-force lockout) ----------
+create table if not exists public.auth_attempts (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  ip_hash     text not null
+);
+create index if not exists auth_attempts_ip_idx on public.auth_attempts (ip_hash, created_at desc);
+alter table public.auth_attempts enable row level security;
+revoke all on public.auth_attempts from anon, authenticated;
