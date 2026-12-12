@@ -5,6 +5,7 @@ import CardEffects from "@/components/CardEffects";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd, { siteSchema } from "@/components/JsonLd";
+import MobileCtaBar from "@/components/MobileCtaBar";
 import Preloader from "@/components/Preloader";
 import ScrollProgress from "@/components/ScrollProgress";
 import ScrollTop from "@/components/ScrollTop";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <WhatsAppFloat />
+        <MobileCtaBar />
         <ScrollTop />
         <CardEffects />
         <JsonLd data={siteSchema()} />

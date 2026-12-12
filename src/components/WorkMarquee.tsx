@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/lib/content";
+import { getShot } from "@/lib/shots";
 
 // Project -> logo (public/images/...). Naya project add karo to yaha ek line add karna.
 const IMAGES: Record<string, string> = {
@@ -14,7 +15,8 @@ const CARD_W = 340 + 24; // card + margin
 const SPEED = 70; // px per second
 
 function Card({ p, clone }: { p: Project; clone?: boolean }) {
-  const img = IMAGES[p.slug];
+  const shot = getShot(p.slug, "desktop");
+  const img = shot ?? IMAGES[p.slug];
   return (
     <article className="work-card card-fx border-beam" data-spot="" aria-hidden={clone || undefined}>
       <div className="work-thumb">
@@ -24,7 +26,7 @@ function Card({ p, clone }: { p: Project; clone?: boolean }) {
             alt={clone ? "" : p.title}
             fill
             sizes="340px"
-            className="work-thumb-img"
+            className={`work-thumb-img${shot ? " is-shot" : ""}`}
           />
         ) : null}
         <div className="thumb-shine" aria-hidden="true" />

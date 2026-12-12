@@ -8,6 +8,7 @@ import CountUp from "@/components/CountUp";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroMockup from "@/components/HeroMockup";
 import Icon from "@/components/Icon";
+import PhoneShowcase from "@/components/PhoneShowcase";
 import HeroParticles from "@/components/HeroParticles";
 import Reveal from "@/components/Reveal";
 import ProcessTimeline from "@/components/ProcessTimeline";
@@ -26,6 +27,7 @@ import {
   WHY,
 } from "@/lib/content";
 import { SITE, waLink } from "@/lib/site";
+import { SHOWCASE, getShot } from "@/lib/shots";
 
 const chip =
   "rounded-full border border-line bg-white/5 px-2.5 py-1 text-[11px] text-fg-dim";
@@ -35,6 +37,15 @@ const delay = (sec: number) => ({ "--d": `${sec}s` }) as React.CSSProperties;
 
 export default function Home() {
   const liveProjects = PROJECTS.filter((p) => p.kind === "Live");
+
+  // Asli screenshots (public/images/shots/) — jo files maujood hain wahi use hoti hain
+  const desktopShots: Record<string, string> = {};
+  const phoneSlides = SHOWCASE.flatMap((p) => {
+    const d = getShot(p.slug, "desktop");
+    if (d) desktopShots[p.slug] = d;
+    const m = getShot(p.slug, "mobile");
+    return m ? [{ name: p.name, category: p.category, src: m }] : [];
+  });
 
   return (
     <>
@@ -83,10 +94,16 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+
+              {phoneSlides.length > 0 ? (
+                <div className="hero-phone hero-anim" style={delay(1)}>
+                  <PhoneShowcase slides={phoneSlides} />
+                </div>
+              ) : null}
             </div>
 
             <div className="hero-visual hero-anim" style={delay(0.5)}>
-              <HeroMockup />
+              <HeroMockup shots={desktopShots} />
             </div>
           </div>
         </Container>

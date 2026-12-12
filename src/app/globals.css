@@ -1607,10 +1607,11 @@ html {
 }
 
 /* ---------- Floating buttons: ek seedh mein, content kam dhakein ---------- */
-@media (max-width: 480px) {
+@media (max-width: 639px) {
+  /* Phone par neeche CTA bar hai, scroll-top uske upar */
   .scroll-top {
-    right: 26px;
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     width: 40px;
     height: 40px;
   }
@@ -1669,4 +1670,210 @@ html {
     grid-column: 2;
     margin-top: 2px;
   }
+}
+
+/* =====================================================================
+   WOW PACK — real screenshots, phone showcase, mobile CTA bar
+   ===================================================================== */
+
+/* Asli screenshots: logo ki tarah "contain" nahi, upar se "cover" */
+.mockup-slide.is-shot {
+  padding: 0;
+  object-fit: cover;
+  object-position: top;
+}
+.work-thumb-img.is-shot {
+  padding: 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Live dot (green, halka pulse) */
+.live-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: livePulse 2s ease-out infinite;
+}
+.live-dot-dark {
+  background: #052e16;
+  animation-name: livePulseDark;
+}
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+}
+@keyframes livePulseDark {
+  0% { box-shadow: 0 0 0 0 rgba(5, 46, 22, 0.45); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(5, 46, 22, 0); }
+}
+
+/* ---------- Hero phone showcase (sirf phone par) ---------- */
+.hero-phone {
+  display: none;
+}
+@media (max-width: 768px) {
+  .hero-phone {
+    display: block;
+    margin-top: 40px;
+  }
+}
+.phone-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.phone-frame {
+  position: relative;
+  width: min(64vw, 236px);
+  aspect-ratio: 9 / 19;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 38px;
+  background: linear-gradient(160deg, #2e2b26, #15130e);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.85),
+    0 0 70px -12px rgba(59, 140, 255, 0.3);
+  animation: phoneFloat 6s var(--ease-float) infinite;
+}
+.phone-notch {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  z-index: 3;
+  width: 28%;
+  height: 17px;
+  border-radius: 12px;
+  background: #0b0a07;
+  transform: translateX(-50%);
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--base);
+}
+.phone-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s var(--ease-smooth);
+}
+.phone-slide.active {
+  opacity: 1;
+  transform: none;
+}
+.phone-slide-img {
+  object-fit: cover;
+  object-position: top;
+}
+.phone-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 0.9rem;
+}
+.phone-caption small {
+  color: var(--fg-faint);
+  font-size: 0.78rem;
+}
+.phone-dots {
+  display: flex;
+  margin-top: 2px;
+}
+.phone-dot {
+  padding: 14px 5px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.phone-dot::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--fg-faint);
+  opacity: 0.45;
+  transition:
+    width 0.3s var(--ease-smooth),
+    opacity 0.3s;
+}
+.phone-dot.active::before {
+  width: 20px;
+  background: var(--fg);
+  opacity: 1;
+}
+@keyframes phoneFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+/* ---------- Mobile bottom CTA bar ---------- */
+.cta-bar {
+  display: none;
+}
+@media (max-width: 639px) {
+  .cta-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: rgba(20, 18, 11, 0.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transform: translate3d(0, 110%, 0);
+    visibility: hidden;
+    transition:
+      transform 0.45s var(--ease-smooth),
+      visibility 0.45s;
+  }
+  .cta-bar.is-visible {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+}
+.cta-bar-wa {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  border-radius: 14px;
+  background: #25d366;
+  color: #052e16;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 8px 24px -10px rgba(37, 211, 102, 0.7);
+  transition: transform 0.2s var(--ease-smooth);
+}
+.cta-bar-wa:active,
+.cta-bar-call:active {
+  transform: scale(0.97);
+}
+.cta-bar-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  min-height: 50px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--fg);
+  transition: transform 0.2s var(--ease-smooth);
 }
