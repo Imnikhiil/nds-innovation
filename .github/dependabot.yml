@@ -1,8 +1,19 @@
-# Weekly: npm dependencies ke security/version updates ke liye automatic pull requests
+# Weekly dependency updates (automatic pull requests).
+# Major version bumps (e.g. 14 -> 15) are ignored on purpose: they can break the site, so upgrade them by hand
+# after testing. Security fixes are NOT affected by this and still arrive as PRs.
 version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    groups:
+      tailwind:
+        patterns: ["tailwindcss", "@tailwindcss/*"]
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
