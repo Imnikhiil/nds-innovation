@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { after } from "next/server";
 import { sendFeedbackEmail } from "@/lib/email";
 import { hashIp } from "@/lib/ip-hash";
+import { notifyNewReview } from "@/lib/push";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -84,6 +85,7 @@ export async function submitFeedback(fd: FormData): Promise<FeedbackResult> {
   }
 
   after(() => sendFeedbackEmail({ name, role, project, email, quote, rating }));
+  after(() => notifyNewReview({ name, rating }));
 
   return { ok: true };
 }

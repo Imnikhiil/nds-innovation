@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { after } from "next/server";
 import { sendLeadEmail } from "@/lib/email";
 import { hashIp } from "@/lib/ip-hash";
+import { notifyNewLead } from "@/lib/push";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -108,6 +109,8 @@ export async function submitLead(fd: FormData): Promise<LeadResult> {
 
   // Email response ke baad bhejo (user ko wait na karna pade)
   after(() => sendLeadEmail(row));
+  // Admin phone par instant push notification (VAPID keys set hon to)
+  after(() => notifyNewLead(row));
 
   return { ok: true };
 }

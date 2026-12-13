@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { startTransition, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { logout } from "@/app/admin/actions";
 import { AdIcon, type AdIconName } from "./icons";
+import NotificationsButton from "./NotificationsButton";
 import { AdminUiProvider, haptic, useAdminUi } from "./ui";
 
 const TABS: { href: string; label: string; icon: AdIconName }[] = [
@@ -190,6 +191,7 @@ function ShellInner({ pathname, children }: { pathname: string; children: ReactN
           <h1>{title}</h1>
         </div>
         <div className="ad-appbar-actions">
+          <NotificationsButton />
           <button type="button" className={`ad-icon-btn${refreshing ? " is-spinning" : ""}`} aria-label="Refresh" onClick={doRefresh}>
             <AdIcon name="refresh" />
           </button>

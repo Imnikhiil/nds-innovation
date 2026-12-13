@@ -8,14 +8,38 @@ html:has(.ad-root) body {
   overscroll-behavior: none;
 }
 
-.ad-root {
+.ad-root,
+.ad-overlay-layer {
   --ad-bar: 56px;
   --ad-tab: 62px;
   --ad-blue: #3b8cff;
   --ad-amber: #f59e0b;
   --ad-green: #22c55e;
   --ad-rose: #fb7185;
-
+}
+.ad-overlay-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.45;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ad-overlay-layer h2 {
+  margin: 0;
+}
+.ad-overlay-layer button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.ad-overlay-layer .ad-sheet-backdrop {
+  pointer-events: auto;
+}
+.ad-root {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -1210,4 +1234,40 @@ textarea.ad-input {
   .ad-content.is-released {
     transition: none;
   }
+}
+
+/* ---------- Notifications (bell + sheet) ---------- */
+.ad-bell {
+  position: relative;
+}
+.ad-bell.is-on::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--base);
+  border-radius: 50%;
+  background: var(--ad-green);
+}
+.ad-status {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--fg-dim);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.ad-status.is-on {
+  background: rgba(34, 197, 94, 0.14);
+  color: var(--ad-green);
+}
+.ad-sheet-stack {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
 }

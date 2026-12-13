@@ -5,6 +5,7 @@
  *  - Sirf static files (JS/CSS/fonts/icons) cache hoti hain, taaki app jaldi khule.
  */
 const CACHE = "nds-admin-static-v1";
+const DEFAULT_URL = "/admin";
 const OFFLINE_URL = "/admin-offline.html";
 
 self.addEventListener("install", (event) => {
@@ -53,4 +54,48 @@ self.addEventListener("fetch", (event) => {
       }),
     );
   }
+});
+
+/* ---------- Web Push ---------- */
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  const title = typeof data.title === "string" && data.title ? data.title.slice(0, 80) : "NDS Admin";
+  const body = typeof data.body === "string" ? data.body.slice(0, 180) : "";
+  // Sirf /admin ke andar ke links kholte hain
+  const url = typeof data.url === "string" && data.url.startsWith("/admin") ? data.url : DEFAULT_URL;
+  const options = {
+    body,
+    icon: "/icons/icon-192.png",
+    badge: "/icons/badge-96.png",
+    data: { url },
+    vibrate: [120, 60, 120],
+  };
+  if (typeof data.tag === "string" && data.tag) {
+    options.tag = data.tag;
+    options.renotify = true;
+  }
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || DEFAULT_URL;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const client of list) {
+        if (client.url.indexOf("/admin") !== -1 && "focus" in client) {
+          return client
+            .navigate(url)
+            .then((c) => (c || client).focus())
+            .catch(() => client.focus());
+        }
+      }
+      return self.clients.openWindow(url);
+    }),
+  );
 });

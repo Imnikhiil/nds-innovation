@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 // Halka vibration (Android) — native app jaisa "tap" feel
@@ -18,6 +19,12 @@ type Ui = {
 };
 
 const Ctx = createContext<Ui | null>(null);
+
+// Toast / bottom-sheet app ke upar (z-index) dikhne chahiye. Appbar ke andar se (backdrop-filter ki wajah se)
+// position:fixed toot jaata hai, isliye overlay hamesha body mein portal hota hai.
+export function OverlayPortal({ children }: { children: ReactNode }) {
+  return createPortal(<div className="ad-overlay-layer">{children}</div>, document.body);
+}
 
 export function useAdminUi(): Ui {
   const v = useContext(Ctx);
@@ -68,6 +75,7 @@ export function AdminUiProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={value}>
       {children}
 
+      <div className="ad-overlay-layer">
       <div className="ad-toast-wrap" aria-live="polite" role="status">
         {toastState ? (
           <div key={toastState.id} className={`ad-toast ad-toast-${toastState.tone}`}>
@@ -103,6 +111,7 @@ export function AdminUiProvider({ children }: { children: ReactNode }) {
           </div>
         </div>
       ) : null}
+      </div>
     </Ctx.Provider>
   );
 }
