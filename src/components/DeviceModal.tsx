@@ -144,7 +144,7 @@ export default function DeviceModal({ title, category, href, shots, onClose }: P
 
         {/* Footer */}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <p className="text-fg-faint">Screen ke andar scroll karke poora page dekho.</p>
+          <p className="text-fg-faint">Scroll inside the screen to see the full page.</p>
           {href ? (
             <a
               href={href}

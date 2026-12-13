@@ -13,7 +13,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${SITE.founder} ek solo freelance web developer hai (Delhi, India). Websites, PWAs aur campus tools — direct contact, no agency.`,
+  description: `${SITE.founder} is a solo freelance web developer in Delhi, India. Websites, PWAs and campus tools — direct contact, no agency.`,
   alternates: { canonical: "/about" },
 };
 
@@ -21,7 +21,7 @@ const VALUES = [
   {
     icon: "gem",
     title: "Quality Over Everything",
-    text: "I'd rather do one project perfectly than ten projects poorly. Har detail matter karti hai.",
+    text: "I'd rather do one project perfectly than ten projects poorly. Every detail matters.",
   },
   {
     icon: "search",

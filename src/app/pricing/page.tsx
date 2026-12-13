@@ -121,9 +121,8 @@ export default function PricingPage() {
                 </span>
                 <h3 className="mt-3 font-display text-xl font-bold">Custom Solution</h3>
                 <p className="mt-2 flex-1 text-sm text-fg-dim">
-                  Portals, dashboards, multi-login apps, or anything unique — jo package mein fit na
-                  ho, woh yahan se shuru hota hai. Pehle baat karte hain, phir scope aur price clear
-                  karte hain.
+                  Portals, dashboards, multi-login apps, or anything unique — if it doesn&apos;t fit a
+                  package, it starts here. We talk first, then agree on scope and price.
                 </p>
                 <ul className="mt-4 space-y-1 text-sm text-fg-dim">
                   <li>✓ Tailored to your needs</li>
@@ -216,7 +215,7 @@ export default function PricingPage() {
                 Student <span className="gradient-text">Packages</span>
               </>
             }
-            subtitle="Har service ka alag student price — placement, project ya club, sab ke liye budget-friendly."
+            subtitle="A separate student price for every service — placement, project or club, all budget-friendly."
           />
           <ul className="mb-10 flex flex-wrap justify-center gap-2" aria-label="Student offer terms">
             {STUDENT_PERKS.map((p) => (

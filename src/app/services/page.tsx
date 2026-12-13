@@ -11,7 +11,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `${SITE.name} services: website development, PWA apps, e-commerce, UI/UX design, maintenance aur custom web solutions — Delhi se, clients anywhere.`,
+  description: `${SITE.name} services: website development, PWA apps, e-commerce, UI/UX design, maintenance and custom web solutions — based in Delhi, serving clients anywhere.`,
   alternates: { canonical: "/services" },
 };
 

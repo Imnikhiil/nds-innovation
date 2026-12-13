@@ -91,7 +91,7 @@ export async function sendFeedbackEmail(f: FeedbackEmail): Promise<void> {
     .join("")}</table>
 <p style="white-space:pre-wrap;margin-top:12px">${esc(f.quote)}</p>
 <p><a href="${SITE.url}/admin/testimonials">Review &amp; approve in admin →</a></p>
-<p style="color:#888;font-size:12px">Ye review abhi site par nahi dikh raha — approve karne par hi dikhega.</p>
+<p style="color:#888;font-size:12px">This review isn't visible on the site yet — it appears only after you approve it.</p>
 </div>`;
 
   try {
