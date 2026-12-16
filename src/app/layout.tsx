@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/images/og-share.png",
+        url: "/images/og-share.png?v=2",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
-    images: ["/images/og-share.png"],
+    images: ["/images/og-share.png?v=2"],
   },
 };
 
