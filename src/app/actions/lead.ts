@@ -11,7 +11,7 @@ import { verifyTurnstile } from "@/lib/turnstile";
 export type LeadResult = { ok: true } | { ok: false; error: string };
 
 const MAX = { name: 100, email: 200, phone: 30, short: 120, message: 3000, quote: 3000 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[A-Za-z0-9._'+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 
 function str(fd: FormData, key: string, max: number): string {
   const v = fd.get(key);

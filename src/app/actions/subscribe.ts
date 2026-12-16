@@ -8,7 +8,7 @@ import { verifyTurnstile } from "@/lib/turnstile";
 
 export type SubscribeResult = { ok: true; token: string } | { ok: false; error: string };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[A-Za-z0-9._'+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 
 function str(fd: FormData, key: string, max: number): string {
   const v = fd.get(key);
