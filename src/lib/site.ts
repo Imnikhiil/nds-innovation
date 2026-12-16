@@ -1,12 +1,24 @@
 // Single source of truth: naam, contact, links, navigation.
 // Domain sirf .env.local / Vercel env (NEXT_PUBLIC_SITE_URL) se aata hai.
 
+// Preview (WhatsApp/LinkedIn/X) ke liye absolute https URL zaroori hai.
+// Pehle NEXT_PUBLIC_SITE_URL, na ho to Vercel ka production domain, phir deployment URL, last mein localhost.
+function resolveSiteUrl() {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") ||
+    "http://localhost:3000";
+  const withProtocol = /^https?:\/\//.test(raw) ? raw : `https://${raw}`;
+  return withProtocol.replace(/\/$/, "");
+}
+
 export const SITE = {
   name: "NDS Innovation",
   tagline: "Freelance Web Developer",
   description:
     "Freelance websites, PWA apps & e-commerce by Nikhil. Business from ₹7,999 · Students from ₹1,999. Free consultation on WhatsApp.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: resolveSiteUrl(),
   founder: "Nikhil",
   // TODO: domain milne ke baad hello@yourdomain.com se replace karna
   email: "ndsinnovationn@gmail.com",
