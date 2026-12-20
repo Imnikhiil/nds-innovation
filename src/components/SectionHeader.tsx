@@ -19,7 +19,7 @@ export default function SectionHeader({ label, title, subtitle, align = "center"
       <h2 className="mt-3 text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
         {title}
       </h2>
-      {subtitle ? <p className="mt-3 text-[0.95rem] text-fg-dim sm:mt-4 sm:text-base">{subtitle}</p> : null}
+      {subtitle ? <p className="mt-3 text-[0.95rem] text-fg-dim sm:mt-4 sm:text-[1rem]">{subtitle}</p> : null}
     </Reveal>
   );
 }
